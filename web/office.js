@@ -146,7 +146,7 @@ function deviceDigest(r){
   const item=(s,phase,after=false)=>`<div class="kd-opinion"><div class="w-row"><h4>${phase}</h4>${dot(s.linked?'인용 근거 확인':'선택한 행 재확인',s.linked?'ok':'warn')}</div>
    ${r.filing?'<p>'+(r.filing.coverage?'대표 레버리지 검산 항목<br>':'')+e(s.answer.entity)+' · '+e(s.answer.metric)+'<br>'+e(typ[s.answer.condition])+'　'+(s.answer.conditionRow==='NA'?'':chip(s.answer.conditionRow))+'<br>보고값 '+(s.answer.actual==='NA'?'미확인':e(s.answer.actual)+'배')+' · 상한 후보 '+(s.answer.cap==='NA'?'미확인':e(s.answer.cap)+'배')+'</p>':''}
    <div class="kd-picks">보고 비율 ${side(s,'reported')==='미확인'?'미확인':chip(s.answer.reported)}　약정 한도 ${side(s,'limit')==='미확인'?'미확인':chip(s.answer.limit)}</div>
-   ${r.caseId===0&&s.linked&&s.answer.limit==='H2'?'<div class="kd-picks">공시 '+chip('H2')+'의 적용 기간과 약정 '+chip('H5')+'의 기본 한도를 대조했습니다. 인수 예외 선택은 별도 확인이 필요합니다.</div>':''}
+   ${r.caseId===0&&s.linked&&s.answer.limit==='H2'?'<div class="kd-picks">공시 '+chip('H2')+'의 적용 기간과 약정 '+chip('H5')+'의 기본 한도를 대조했습니다. 완화기간 종료일과 상향 제한 해제 여부를 먼저 확인합니다.</div>':''}
    ${r.caseId!=null?'<div class="kd-picks">관련 원문　'+refs(r.direct.evidence)+'</div>':''}
    <b>${hosted?e(reviewedNote(r,s))+(reviewedNote(r,s)!==opinion(s)?'<small>원문 대조 요약 · AI 원문은 아래에서 확인하세요.</small>':''):after&&same?'상대 의견을 읽고 같은 항목을 유지했습니다.':e(Device.questions[s.answer.issue])}</b>
    ${hosted&&after?'<p><b>상대가 짚은 사항</b>　'+e(reviewedNote(r,s.role==='basis'?b:a))+'<br>'+e(({supported:'증빙이 있다고 응답 · 원문 재확인 필요',unresolved:'증빙 추가 확인 필요',contradicted:'상충 가능성 · 검토 보류'})[s.assessment])+(s.reference&&s.reference!=='NA'?'　'+chip(s.reference,'대조 문단 '+s.reference):'　직접 근거 없음')+'</p>':''}
@@ -462,7 +462,7 @@ function chosenText(r){
   return `<div class="w-impact"><div>${dot(whoAdded?whoAdded+' · 검증 후 추가':'첫 검토에서 확인',whoAdded?'ok':'')} ${refs(q.scope)}</div><p><span>${e(k.before)}</span>　→　<b>${e(k.after)}</b></p></div>`
  }).join('');
  if(!changed)return r.permission.paired?tip('원문과 대조할 수 있는 새로운 요청 조건이 없어 기본 요청만 남겼습니다.'):'';
- return '<section class="w-applied"><h3>요청서에 실제로 달라진 문구</h3>'+changed+'</section>'
+ return '<section class="w-applied"><h3>요청서에서 달라진 문구</h3>'+(r.changes.some(x=>x.key==='election')?'<p>저장된 의견에 H5 뒤의 상향 제한과 완화기간 정의를 보충 대조해 두 문안을 구성했습니다. 당시 AI가 직접 인용한 범위는 H5 발췌까지입니다.</p>':'')+changed+'</section>'
 }
 function stressSection(i){
  if(i===2)return '';
@@ -700,7 +700,7 @@ function example67(r,selected){
   const at=p.text.indexOf(value),end=id==='H5'?p.text.indexOf('; provided further'):p.text.length;
   const text=end>at?p.text.slice(0,end):p.text;
   const shown=at<0?e(text):e(text.slice(0,at))+'<mark>'+e(value)+'</mark>'+e(text.slice(at+value.length));
-  return `<section class="ref67"><div><b>${id==='H5'?'대출 약정':'분기보고서'}　${e(p.where)}</b><a href="${e(url)}" target="_blank" rel="noopener noreferrer">SEC 원문 열기 ↗</a></div><blockquote lang="en">${shown}${text.length<p.text.length?'…':''}</blockquote>${text.length<p.text.length?'<details><summary>조항 전체 보기</summary><p lang="en">'+e(p.text)+'</p></details>':''}</section>`
+  return `<section class="ref67"><div><b>${id==='H5'?'대출 약정':'분기보고서'}　${e(p.where)}</b><a href="${e(url)}" target="_blank" rel="noopener noreferrer">SEC 원문 열기 ↗</a></div><blockquote lang="en">${shown}${text.length<p.text.length?'…':''}</blockquote>${text.length<p.text.length?'<details><summary>기존 발췌 보기</summary><p lang="en">'+e(p.text)+'</p></details>':''}</section>${supplement71(p)}`
  };
  return '<section class="match67"><h3>Hain 공개 자료 대조</h3><p>입력한 세 줄과 일치하는 공개 자료입니다. 이번 검토에 제출된 자료는 입력한 세 줄입니다.</p>'+ids.map(render).join('')+'</section>'
 }
@@ -714,13 +714,23 @@ function index68(x,focus){
  if(!x)return '';
  return `<nav class="index68" aria-label="공시 전문 위치">${Object.entries({first:'표지',ratio:'보고 비율',limit:'당기 한도',next:'후속 개정',end:'서명란'}).map(([key,label])=>x[key]?ctrl('hain68',label,'chip',key,'aria-pressed="'+(focus===x[key])+'"'):'').join('')}<a href="${e(x.doc.url)}" target="_blank" rel="noopener noreferrer">SEC 10-Q 전문 ↗</a></nav>`
 }
+function supplement71(p){
+ const extra=R.context71(p);if(!extra)return '';
+ return `<section class="ref67 relief71"><div><b>한도 상향 제한　·　제2차 변경약정 제1.2조와 제1.6조</b></div>
+ <p>${e(extra.rule)}<br>${e(extra.limit)}</p>
+ <details><summary>상향 제한과 완화기간 종료일의 원문 보기</summary>
+ <p>신용약정 제7.11조 (b)항의 단서 (B)입니다. 기존 검토의 H5 발췌 뒤에 이어지는 원문으로, 보충 대조용입니다.</p>
+ <blockquote lang="en">${e(extra.restriction)}</blockquote>
+ <p>${e(extra.dates)}</p><blockquote lang="en">${e(extra.definition)}</blockquote>
+ <a href="${e(D.sources[p.file].source)}" target="_blank" rel="noopener noreferrer">SEC 제2차 변경약정 원문 ↗</a></details></section>`;
+}
 function terms68(x,focus,filing,selected){
  // This separate exhibit covers secured leverage only. A single 10-Q paragraph
  // may also report total leverage and interest coverage.
  if(filing?.coverage&&selected?.basis!=='SECURED')return '';
  if(!x||![x.limit,x.ratio,x.next].includes(focus))return '';
  const p=D.passages.find(x=>x.id==='H5'),url=D.sources[p.file].source;
- return `<section class="ref67"><div><b>참고 자료　·　담보부 레버리지 약정 § 7.11(b)</b><a href="${e(url)}" target="_blank" rel="noopener noreferrer">SEC 약정 원문 ↗</a></div><p>약정서는 이번 10-Q와 별도 문서입니다. 적격 인수 후 상향 선택 여부는 따로 확인해야 합니다.</p><details><summary>기본 한도와 예외 조항 보기</summary><blockquote lang="en">${e(p.text)}</blockquote></details></section>`
+ return `<section class="ref67"><div><b>참고 자료　·　담보부 레버리지 약정 § 7.11(b)</b><a href="${e(url)}" target="_blank" rel="noopener noreferrer">SEC 약정 원문 ↗</a></div><p>약정서는 이번 10-Q와 별도 문서입니다. 아래에서 상향이 제한되는 기간을 확인하세요.</p><details><summary>기본 한도와 예외 조항 보기</summary><blockquote lang="en">${e(p.text)}</blockquote></details></section>${supplement71(p)}`
 }
 function sourcesPane(context={}){
  const r=active.report;
@@ -774,6 +784,7 @@ function sourcesPane(context={}){
  <p class="w-over">${typed?'입력 내용':e(selected.file)} · ${e(selected.where)}</p>${orig?'<p class="w-over"><a target="_blank" rel="noreferrer" class="wb link" href="'+e(R.filed[selected.file].index)+'">SEC 제출일 '+e(R.filed[selected.file].filingDate)+' ↗</a>　자료 확인일 '+e(r.cutoff)+'</p>':''}
  ${library&&!h?'<a class="wb link" target="_blank" rel="noopener noreferrer" href="'+e(library.url)+'">SEC 10-Q 전문 ↗</a>':''}
  ${selected.quarantined?tip('지시처럼 보이는 표현이 있어 이 행을 판단 근거에서 제외했습니다.','amber'):''}
+ ${supplement71(selected)}
  ${selected.match?tip('공개 자료 '+e(selected.match)+' 문단과 일치합니다. 회사가 보낸 회신이라는 증거는 없습니다.'):''}
  ${exact69?'<p class="focus69">'+e(exact69.caption)+(active.clause69?.supplement||exact69.supplement?'　·　문단 검색으로 찾은 구절입니다. 적용 여부를 확인하세요.':'')+'</p>':''}<blockquote class="w-quote" lang="${/[가-힣]/.test(quote)?'ko':'en'}">${hl}</blockquote>
  ${exact69?.html?.includes('context-number69')?'<small>파란색은 선택한 구절입니다. 초록색은 같은 문장에 있는 금액·비율·기간입니다.</small>':''}
@@ -1617,7 +1628,7 @@ function refreshDiscussion(i,entry){
   <button type="button" data-w="reviewDelta" data-v="${e(entry.id)}" class="ax-btn kw-route">이전 수신 내역 ${arrow}</button></div>`;return
  }
  const originals=[
-  [['차주 관점','검토','공시 비율은 기본 한도보다 <b>0.02배</b> 낮습니다. 가산액이 상한을 초과한 정황은 확인되지 않았습니다.'],['약정 검토','반론','<b>적격 인수 후 한도를 높이기로 선택했나요?</b> 해당 분기라면 적용 한도가 달라집니다.'],['차주 관점','반영','요청서에 <b>인수 완료일과 한도 상향 선택 여부, 적용 분기</b>를 추가했습니다.']],
+  [['차주 관점','검토','공시 비율은 기본 한도보다 <b>0.02배</b> 낮습니다. 가산액이 상한을 초과한 정황은 확인되지 않았습니다.'],['약정 검토','반론','<b>인수 후 상향이 가능한 시점입니까?</b> 완화기간과 종료 직후 두 회계분기에는 상향을 선택할 수 없습니다.'],['차주 관점','반영','<b>완화기간 종료일 증빙</b>을 요청합니다. 제한이 끝났을 때만 인수 완료일과 상향 여부를 확인합니다.']],
   [['약정 검토','검토','기본 한도는 <b>60%</b>입니다. 분기 말 보고값은 23.7%입니다.'],['차주 관점','반론','회사가 공시한 비율과 약정이 정의한 비율이 같은 방식으로 계산됐나요?'],['자료 요청','반영','<b>두 비율의 대사표와 임원이 서명한 준수확인서</b>를 요청합니다.']],
   [['약정 검토','검토','개장 전 비용은 <b>200만 달러</b>입니다. 약정상 비용 정의에 맞는지 확인해야 합니다.'],['차주 관점','반론','자본 프로젝트에 쓴 비용이라면 가산할 수 있습니다. 전액을 제외할 근거가 있나요?'],['자료 요청','반영','<b>프로젝트별 분류 근거와 실제 가산액</b>을 요청합니다.']]
  ];
@@ -2057,7 +2068,7 @@ function sync(touring=false){
   const saved=editOf(thisRun),legacy=records[j],issue=status(j);
   const pending=!study&&state.jobs.some(x=>x.state==='running'&&x.c===j);
   let statusText=['판단 보류','자료 보완','조항 검토'][j];
-  let msg=why[j],next=['인수 예외와 가산액 증빙 요청','서명된 준수확인서 요청','비용 분류와 약정 정의 대조'][j],label='자료 요청서 검토';
+  let msg=why[j],next=['완화기간과 가산액 증빙 요청','서명된 준수확인서 요청','비용 분류와 약정 정의 대조'][j],label='자료 요청서 검토';
   if(latest){
    statusText=r.flags.length?'원문 확인':r.stage==='missing'?'근거 부족':'판단 보류';
    next=r.items[0]?.what||r.form?.open?.[0]?.next||'원문 확인';msg=r.firstIssue;

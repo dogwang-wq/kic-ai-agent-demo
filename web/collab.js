@@ -88,19 +88,21 @@ function mount(root,entry,{archive=false,open,edited=false}){
  const item=chosen||(archive&&r.items.find(t=>t.what.includes('한도 상향')))||r.items[0];
  const idx=r.items.indexOf(item)+1;
  const line=idx?r.draft.split('\n').find(x=>x.startsWith(idx+'. '))?.slice(String(idx).length+2)||'':'';
- const phrase=archive&&item&&r.changes.some(x=>x.after===item.what)?line:chosen&&line.includes('together with '+a.phrase)?'together with '+a.phrase:'';
+ const previousItem=archive&&item&&r.changes.find(x=>x.after===item.what);
+ const phrase=previousItem?line:chosen&&line.includes('together with '+a.phrase)?'together with '+a.phrase:'';
  const changed=!!phrase&&!edited&&!fail;
  const candidate=r.filing?(p?.a?.id||r.filing.focus?.id||r.direct.refs[0]||r.filing.risks[0]?.id):hain?'H5':nov?'N3':boyd?'B3':fail?rows.find(x=>x.id!==rows[0].id&&/waived|not required|조건부/.test(x.text))?.id||p?.l?.id||p?.a?.id:a?.issue==='figures'?p?.a?.id:p?.l?.id||p?.a?.id;
  const row=find(candidate)||rows.find(z=>!z.quarantined&&z.id!=='U1')||rows[0];
  const basis=!!(row&&!row.quarantined),issue=archive?'심의관 상호 검증':d.matched?'상호 검증':'근거 재확인';
- const explain=follow?short(follow.facility==='NA'?follow.entity:follow.facility,64):r.filing?(fail?reason:r.general):fail?reason:hain?'적격 인수가 완료돼도 한도는 자동으로 오르지 않습니다.':nov?'약정에서 지정한 임원의 서명이 필요합니다.':boyd?'비용 분류와 실제 가산액을 확인해야 합니다.':p?.ready?'보고 비율과 약정 한도는 기재값 기준입니다.':reason;
+ const explain=follow?short(follow.facility==='NA'?follow.entity:follow.facility,64):r.filing?(fail?reason:r.general):fail?reason:hain?'변경약정 제1.2조에 따라 종료일을 확인합니다.':nov?'약정에서 지정한 임원의 서명이 필요합니다.':boyd?'비용 분류와 실제 가산액을 확인해야 합니다.':p?.ready?'보고 비율과 약정 한도는 기재값 기준입니다.':reason;
  const source=basis?row.text:'검토할 원문을 확인해 주십시오.';
- const key=r.filing?.focus?.quote||(r.filing?(p?.ready?(source.match(/\d+(?:\.\d+)?/g)||[]).find(v=>Number(v)===r.a):source.match(/no testing.{0,85}|not required to test.{0,56}|waiv(?:er|ed).{0,48}|(?:leverage ratio|covenant).{0,45}/i)?.[0]):hain?'the Company may elect to increase':nov?'duly executed by a Responsible Officer':boyd?'Pre-Opening Expenses':r.claims?.find(x=>x.id===row?.id)?.quote);
+ const relief=!!(hain&&KicReview.context71(row));
+ const key=relief?'shall not have the ability to elect':r.filing?.focus?.quote||(r.filing?(p?.ready?(source.match(/\d+(?:\.\d+)?/g)||[]).find(v=>Number(v)===r.a):source.match(/no testing.{0,85}|not required to test.{0,56}|waiv(?:er|ed).{0,48}|(?:leverage ratio|covenant).{0,45}/i)?.[0]):hain?'the Company may elect to increase':nov?'duly executed by a Responsible Officer':boyd?'Pre-Opening Expenses':r.claims?.find(x=>x.id===row?.id)?.quote);
  const cut=key&&source.includes(key)?Math.max(0,source.indexOf(key)-(r.filing?.focus?8:60)):0;
- const quote=hain?'… '+source.slice(source.indexOf('after the consummation'),source.indexOf(' to (i)'))+' …':(cut?'… ':'')+short(source.slice(cut),175);
- const headline=r.filing?.scopeReview?'당기 면제와 이자 미납을 따로 확인합니다':units?'대출 잔액과 약정 EBITDA 단위 대조':follow?(dissent?'두 심의관과 재검토 의견이 다릅니다':'적용 시점 재검토 · '+follow.label):r.filing&&!edited?(need?'적용 조건과 근거를 먼저 확인합니다':r.heading+' · 증빙 확인 필요'):edited?'수정 중인 요청서를 그대로 두었습니다':need?'근거를 보완한 뒤 다시 검토합니다':changed?(archive?'요청서에 인수 완료일과 한도 상향 여부를 추가했습니다':hain?'통지서 사본도 요청하도록 초안을 수정했습니다':nov?'서명자의 권한을 확인할 근거도 요청합니다':'요청서 '+idx+'번에 확인할 자료를 추가했습니다'):'기존 요청서를 유지했습니다';
+ const quote=relief?'… '+KicReview.relief71.restriction.slice(KicReview.relief71.restriction.indexOf('the Company shall'),KicReview.relief71.restriction.indexOf(' in connection'))+' …':hain?'… '+source.slice(source.indexOf('after the consummation'),source.indexOf(' to (i)'))+' …':(cut?'… ':'')+short(source.slice(cut),175);
+ const headline=r.filing?.scopeReview?'당기 면제와 이자 미납을 따로 확인합니다':units?'대출 잔액과 약정 EBITDA 단위 대조':follow?(dissent?'두 심의관과 재검토 의견이 다릅니다':'적용 시점 재검토 · '+follow.label):r.filing&&!edited?(need?'적용 조건과 근거를 먼저 확인합니다':r.heading+' · 증빙 확인 필요'):edited?'수정 중인 요청서를 그대로 두었습니다':need?'근거를 보완한 뒤 다시 검토합니다':changed?(archive?'상향 제한이 끝난 경우에만 인수 자료를 요청합니다':hain?'통지서 사본도 요청하도록 초안을 수정했습니다':nov?'서명자의 권한을 확인할 근거도 요청합니다':'요청서 '+idx+'번에 확인할 자료를 추가했습니다'):'기존 요청서를 유지했습니다';
  const counter=r.filing?.scopeReview?'당기 면제 근거가 있습니다. 먼저 위반했다고 볼 근거는 확인되지 않습니다.':r.filing?note(steps[3]):archive?'공시 비율은 기본 한도보다 0.02× 낮습니다. 실제 적용 한도도 같습니까?':hain&&steps[1].answer.issue==='exception'?'공시 비율은 기본 한도 안에 있습니다. 회사가 한도 상향을 선택했는지도 확인했습니까?':note(steps[1]);
- const terms=r.filing?.paymentRisk?'미납 이자가 있습니다. 유예 기간 안에 납부했는지 확인해야 합니다.':archive?'적격 인수 후 한도가 달라질 수 있습니다. 상향 선택 여부와 적용 분기를 확인해야 합니다.':hain&&steps[2].answer.issue==='exception'&&steps[2].assessment==='unresolved'?'적격 인수 후에는 선택할 수 있습니다. 다만 회사가 선택했다는 증빙은 찾지 못했습니다.':note(steps[2]);
+ const terms=r.filing?.paymentRisk?'미납 이자가 있습니다. 유예 기간 안에 납부했는지 확인해야 합니다.':archive?'완화기간과 직후 두 분기는 상향이 제한됩니다. 종료일을 먼저 확인합니다.':hain&&steps[2].answer.issue==='exception'&&steps[2].assessment==='unresolved'?'완화기간 종료일과 이후 두 회계분기를 확인해야 합니다. 선택 여부는 미확인입니다.':note(steps[2]);
  const localRisk=r.filing?.risks.find(x=>!r.filing.scan?.separate?.some(t=>t.refs.includes(x.id)&&!r.filing.single?.refs?.includes(x.id)));
  const warning=r.filing?.paymentRisk?'공시 이후의 납부 내역과 추가 통지를 확인합니다.':units?'금액을 환산해도 차입 범위가 일치하는지 따로 확인해야 합니다.':follow?'재검토 의견으로는 한도를 확정하지 않습니다. 원문을 확인한 뒤 판단합니다.':r.filing?short(localRisk?'위험 신호 후보 · '+localRisk.text:r.firstIssue,94):need?short(reason,100):row?.publicSource?'공시 발췌 기준입니다. 전체 공시와 서명된 약정에서 산식과 적용 조건을 확인합니다.':hain||history?'비율 검산에는 서명된 준수확인서와 산출표가 필요합니다.':boyd?'공시한 비용만으로는 실제 가산액을 확인할 수 없습니다.':nov?'서명자의 권한과 비율 산식을 확인해야 합니다.':r.firstIssue||'원문과 산출표를 확인해 주십시오.';
  const assessment=steps[2]?.assessment;
@@ -108,13 +110,13 @@ function mount(root,entry,{archive=false,open,edited=false}){
  const exchange='<svg class="signal" viewBox="0 0 26 52" aria-hidden="true"><path d="M8 1 Q-1 26 17 51" stroke="#78e9ff"/><path d="M18 51 Q27 26 9 1" stroke="#c4abff"/></svg>';
  root.className='sheet53'+(archive?' saved':'');
  root.innerHTML=`<article class="page53">
- <div class="bar53"><div><strong id="${archive?'saved-heading':'rc-title'}">${archive?'AI 심의관 논의':esc(r.meta.name)}</strong><span class="alert53">판단 보류</span><span>${archive?'공시·약정 발췌 · 저장 기록':esc(r.meta.period)+'　·　Claude 검토'}</span></div>
+ <div class="bar53"><div><strong id="${archive?'saved-heading':'rc-title'}">${archive?'AI 심의관 논의':esc(r.meta.name)}</strong><span class="alert53">판단 보류</span><span>${archive?'공시·약정 발췌 · 저장 기록과 보충 대조':esc(r.meta.period)+'　·　Claude 검토'}</span></div>
  <div class="actions53">${btn(entry.book?.loans?.length?'follow':need?'amend':'draft',entry.book?.loans?.length?'요청과 회신':need?'보완 자료 등록':'초안 검토 →','','mobile53')}${archive?btn('classic','한도 모의 계산') : ''}${btn('play',tag('play')+'검토 재생','','replay')}${archive?'':'<button type="button" data-rc="fold">접기　−</button>'}</div></div>
  <section class="night"><div class="numbers">${numbers(r,p,history,reason)}</div>
  <div class="dialogue"><div class="eyebrow">${tag('switch')}${issue}<span class="spacer"></span>${btn('agents','검토 기록'+tag('chev'))}</div>
  <div class="pair53">${voice(0,archive?'수치 심의관':'수치 심의관',counter,history?'H1':p?.a?.id)}${exchange}${voice(1,archive?'약정 심의관':'약정 심의관',terms,hain?'H5':nov?'N3':p?.l?.id)}</div>${verified?'<span class="verify-note"><strong>대조 결과</strong>　'+esc(verified)+'</span>':''}</div></section>
  <section class="compare53"><div class="sub53"><h2 aria-live="polite"></h2><div class="tabs53">${btn('ko','국문 요약')}${btn('en','원문')}</div></div>
- <div class="spread53"><div class="paper53 left53"><div class="caption53">${tag('book')}${hain||nov||boyd?'대출 약정':'검토 근거'} <span>${esc(row?.where)}</span>${basis?src(row.id):''}</div><div class="excerpt53"></div><div class="annotation53">${tag('focus')}${esc(short(explain,80))}</div></div>
+ <div class="spread53"><div class="paper53 left53"><div class="caption53">${tag('book')}${hain||nov||boyd?'대출 약정':'검토 근거'} <span>${esc(relief?'§ 7.11(b) 단서 (B)':row?.where)}</span>${basis?src(row.id):''}</div><div class="excerpt53"></div><div class="annotation53">${tag('focus')}${esc(short(explain,80))}</div></div>
  <div class="bridge53">${tag('arrow')}</div><div class="paper53 right53"><div class="caption53">${tag('file')}${follow?'다음 확인 사항':entry.book?.loans.length?'요청할 자료':'자료 요청서'} <span>${follow?'요청서 반영 보류':entry.book?.loans.length?'계약별 확인':edited?'수정본':idx&&!need?idx+'번 항목':'검토 결과'}</span>${changed?btn('diff','변경 전 보기'):''}</div><div class="excerpt53"></div><div class="annotation53"></div></div></div></section>
  <footer id="foot53"><div class="lock53">${tag('shield')}</div><div><strong>최종 판단 보류</strong><span>${esc(warning)}</span></div><div class="spacer"></div>
  <div class="end53" id="${archive?'saved-actions':'end-actions'}">${archive?'':btn('review','전체 결과')+'<button type="button" data-rc="sources" data-id="'+esc(row?.id||'')+'">근거 확인</button>'}${entry.book?.loans?.length&&!r.withdrawn&&!entry.watch?.replacedBy?btn('follow','계약별 요청과 회신'+tag('arrow'),'','hand'):btn(need?'amend':'draft',(need?'보완 자료 등록':edited?'수정본 확인':'요청서 초안 검토')+tag('arrow'),'','hand')}</div></footer></article>`;
@@ -126,12 +128,12 @@ function mount(root,entry,{archive=false,open,edited=false}){
   q('.sub53 h2').textContent=step===0?'두 심의관이 각자 원문을 확인했습니다':step===1?'서로의 의견을 근거와 대조했습니다':before?'변경 전 요청서와 검토 근거':headline;
   q('.spread53').classList.toggle('ko',ko);
   q('[data-s=ko]').setAttribute('aria-pressed',ko);q('[data-s=en]').setAttribute('aria-pressed',!ko);
-  q('.left53 .excerpt53').innerHTML=ko?esc(hain?'적격 인수가 완료되면 회사는 담보부 레버리지 비율의 상한을 높이기로 선택할 수 있습니다.':nov?'회사가 제출한 분기보고서와 책임 임원이 서명한 준수확인서를 요구합니다.':boyd?'자본 프로젝트와 관련한 개장 전 비용의 정의를 확인합니다.':p?.ready?'보고 비율 '+p.amount+' · 기준 한도 '+p.bound:short(reason,140)):mark(quote,key);
+  q('.left53 .excerpt53').innerHTML=ko?esc(hain?'완화기간과 종료 직후 온전한 두 회계분기에는 인수에 따른 한도 상향을 선택할 수 없습니다.':nov?'회사가 제출한 분기보고서와 책임 임원이 서명한 준수확인서를 요구합니다.':boyd?'자본 프로젝트와 관련한 개장 전 비용의 정의를 확인합니다.':p?.ready?'보고 비율 '+p.amount+' · 기준 한도 '+p.bound:short(reason,140)):mark(quote,key);
   if(changed)q('[data-s=diff]').textContent=before?'변경 후 보기':'변경 전 보기';
-  const en=before&&changed?line.replace(', '+phrase,''):line;
-  const itemKo=archive?item?.what:before&&a?a.before:item?.what;
-  q('.right53 .excerpt53').innerHTML=edited?'작성한 문안은 수정본에서 확인합니다.':need?'근거가 확인되기 전에는 새 요청을 자동으로 반영하지 않습니다.':archive&&before?'이 항목을 추가하기 전입니다.':ko?mark(itemKo||'',changed&&!before?(archive?itemKo:a.detail):''):mark(en||item?.what||'요청 항목을 확인합니다.',changed&&!before?phrase:'');
-  q('.right53 .annotation53').innerHTML=edited?'운용역이 고친 문안을 우선합니다.':need?'원문과 적용 조건을 먼저 확인합니다.':!changed?esc(short(d?.message||'추가 문구가 없습니다.',78)):before?'상호 검증 전 초안입니다.':tag('add')+esc(archive?'회사에 한도 상향 선택 여부를 확인합니다.':hain?'상향을 선택한 경우에만 통지서 사본을 요청합니다.':a.detail);
+  const en=before&&previousItem?.beforeEn?previousItem.beforeEn[0].toUpperCase()+previousItem.beforeEn.slice(1).replace(/[.]$/,'')+'.':before&&changed?line.replace(', '+phrase,''):line;
+  const itemKo=archive?(before?previousItem?.before:item?.what):before&&a?a.before:item?.what;
+  q('.right53 .excerpt53').innerHTML=edited?'작성한 문안은 수정본에서 확인합니다.':need?'근거가 확인되기 전에는 새 요청을 자동으로 반영하지 않습니다.':archive&&before&&(ko?!previousItem?.before:!previousItem?.beforeEn)?'이전 문안을 확인할 수 없습니다.':ko?mark(itemKo||'',changed&&!before?(archive?itemKo:a.detail):''):mark(en||item?.what||'요청 항목을 확인합니다.',changed&&!before?phrase:'');
+  q('.right53 .annotation53').innerHTML=edited?'운용역이 고친 문안을 우선합니다.':need?'원문과 적용 조건을 먼저 확인합니다.':!changed?esc(short(d?.message||'추가 문구가 없습니다.',78)):before?(relief?'제한 기간을 확인하는 기본 요청입니다.':'상호 검증 전 초안입니다.'):tag('add')+esc(archive?'제한이 풀린 경우에만 인수 예외를 확인합니다.':hain?'상향을 선택한 경우에만 통지서 사본을 요청합니다.':a.detail);
   if(entry.book?.loans.length&&!loans&&!units&&!follow&&step===3){
    const loan=entry.book.loans[selectedLoan],pending=KicDocket.status(entry,loan).open;
    q('.right53 .excerpt53').textContent=loan.edited?'운용역이 수정한 문안이 있습니다.':pending.length?pending.slice(0,2).map(k=>KicDocket.names[k]).join(' · '):'남은 자료 요청이 없습니다.';

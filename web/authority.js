@@ -4,7 +4,7 @@
 if(typeof window==='object'&&window.initFailed)return;
 const R=G.KicReview||require('./review.js');
 const mappings=[
- {i:0,key:'election',scope:['H5'],where:'인수 예외',mentions:/인수|상향|acquisition/i,condition:/완료일|인수일|완료 시점|완료 날짜|인수 종결|closing date/i,output:'인수 완료일',apply:item=>{item.what='인수 완료일과 한도 상향 선택 여부, 적용 분기';item.en='the closing date of any qualifying acquisition, any election to increase the limit, and the applicable quarters'}},
+ {i:0,key:'election',scope:['H5'],where:'인수 예외',mentions:/인수|상향|acquisition/i,condition:/완료일|인수일|완료 시점|완료 날짜|인수 종결|closing date/i,output:'인수 완료일',apply:item=>{item.what=R.relief71.ko;item.en=R.relief71.en}},
  {i:0,key:'ledger',scope:['H6'],where:'담보부 순부채',mentions:/순부채|순차입금|담보부채|net debt/i,condition:/원장|대사표|대사 내역|ledger/i,output:'순부채 원장 대사',apply:item=>{item.what='담보부 순부채 원장 대사와 최근 네 분기 약정 EBITDA';item.en='a tie-out of secured net debt to the ledger and a reconciliation of trailing four-quarter Consolidated EBITDA'}},
  {i:1,key:'delivery',scope:['N3'],where:'제출일',mentions:/접수|수신|수령|제출/i,condition:/10-Q|분기보고서|두 문서|각 문서|두 서류/i,output:'두 문서 각각의 수령 기록',apply:item=>{item.what='분기보고서와 서명본 각각의 제출일과 수령 기록';item.en='the delivery dates and separate acknowledgments of receipt for both Form 10-Q and the executed certificate'}},
  {i:2,key:'projects',scope:['B3','B4'],where:'자본 프로젝트',mentions:/프로젝트|가산/i,condition:/원장|회계 분류|ledger/i,output:'프로젝트별 원장',apply:item=>{item.what='자본 프로젝트별 원장과 개장 전 비용 분류';item.en='the project-level ledger and accounting classification supporting preopening expenses for capital projects'}}
@@ -69,7 +69,7 @@ function review(input,receipt,archive){
   if(!item||!r.termsReady||r.flags.length||m.scope.some(id=>!r.ids.includes(id)))continue;
   const before={...item};
   m.apply(item);
-  item.agent=p.key;changes.push({before:before.what,after:item.what,key:p.key,from:p.after});
+  item.agent=p.key;changes.push({before:before.what,beforeEn:before.en,after:item.what,key:p.key,from:p.after});
  }
  if(r.i<3&&!r.termsReady){
   const id=['H2','N2',null][r.i],p=r.rows.find(x=>x.id===id);

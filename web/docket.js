@@ -86,6 +86,12 @@ function init(row,remember=false){
  }
  return row.book
 }
+// The extra restriction is specific to the indexed March 2025 10-Q and secured ratio.
+// Re-evaluate on restore. Unrelated borrowers and other Hain metrics never inherit it.
+function annotate71(row,v){
+ const qualifies=!!G.KicReview?.secured71?.(row,v);
+ Object.defineProperty(v,'relief71',{value:qualifies,enumerable:false,configurable:true});
+}
 function prepare(row){
  if(!isFull(row))return;
  const book=init(row);
@@ -93,6 +99,7 @@ function prepare(row){
  if(!f)return;
  if(book.loans.length){
   for(const v of book.loans){
+   annotate71(row,v);
    v.refs=v.refs.filter(id=>belongs(id,f));
    if(tasksFor(v,f).includes('forecast')){
     if(!v.tasks.includes('forecast'))v.tasks.push('forecast')
@@ -116,6 +123,7 @@ function prepare(row){
   object.tasks=tasksFor(object,f);if(f.paymentRisk&&i===0)object.tasks.unshift('payment');object.manual={};object.due='';object.draft='';object.note='';
   return object
  });
+ for(const v of book.loans)annotate71(row,v);
  record(row,'심의관 상호 검증 완료','',book.loans.length+(f.coverage?'개 약정 지표 · ':'개 계약 후보 · ')+f.change)
 }
 function display(v,book){

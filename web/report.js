@@ -79,9 +79,11 @@ function render({entry,contracts,edits={},reply={},previous,kind,savedBy='',at=n
  model.steps.map(s=>'<article><h3>'+e(s.role==='basis'?'약정 검토':'수치 검산')+'　'+e(s.phase==='independent'?'독립 검토':'상호 검증')+'　'+e(s.seconds)+'초</h3><p>'+e(model.kind==='server-llm'?(s.concern||((r.caseId===1&&/제출된|제출한/.test(s.answer.note))?'확인 필요 · 제출 여부와 서명 권한이 확인되지 않았습니다.':s.answer.note)):G.KicDevice?.questions[s.answer.issue]||s.answer.issue)+'</p><p>인용한 행　'+(tag([s.answer.reported,s.answer.limit,...(s.reference&&s.reference!=='NA'?[s.reference]:[])])||'미확인')+'　·　'+e(s.linked?'행 대조 일치':'근거 재확인')+'</p><small>'+(s.concern?'자동 반영에서 제외한 의견　':'검토 의견　')+e(s.answer.note)+(s.repeat?' · '+e(s.repeat):'')+'</small><small>의견 지문　'+e(s.outputHash)+'</small>'+
  (s.reads?.length?'<small>대조한 의견 지문　'+s.reads.map(x=>e(x)).join(' · ')+'</small>':'')+'</article>').join(''):''):'';
  const sources=r.rows.map(x=>{
+  const plus=R.context71(x);
+  const supplement=plus?'<aside class="aside"><h3>추가 대조　제2차 변경약정 제1.2조와 제1.6조</h3><p>'+e(plus.rule)+' '+e(plus.limit)+'</p><p>'+e(plus.dates)+'</p><p lang="en">'+e(plus.restriction)+'</p><p lang="en">'+e(plus.definition)+'</p><small>기존 AI가 인용한 H5 다음의 제한 조항과 완화기간 정의를 별도로 대조한 자료입니다.</small></aside>':'';
   const remote=x.id[0]!=='U'&&R.db.sources[x.file],origin=remote?.source;
   const href=origin&&/^https:\/\/www\.sec\.gov\/Archives\//.test(origin)?'<a rel="noreferrer" href="'+e(origin)+'">SEC 원문 ↗</a>　공시 '+e(R.filed[x.file]?.filingDate):'탭에 넣은 자료';
-  return '<article id="src-'+e(x.id)+'"><h3>'+e(x.id)+'　'+e(x.label||x.file)+'</h3><small>'+href+'　·　'+e(x.where)+(x.match?'　·　'+e(x.match)+'와 문구 일치':'')+(x.quarantined?'　·　판단 근거에서 제외':'')+'</small><p'+(remote?' lang="en"':'')+'>'+e(x.text)+'</p></article>'
+  return '<article id="src-'+e(x.id)+'"><h3>'+e(x.id)+'　'+e(x.label||x.file)+'</h3><small>'+href+'　·　'+e(x.where)+(x.match?'　·　'+e(x.match)+'와 문구 일치':'')+(x.quarantined?'　·　판단 근거에서 제외':'')+'</small><p'+(remote?' lang="en"':'')+'>'+e(x.text)+'</p>'+supplement+'</article>'
  }).join('');
  const corrections=(edits.changes||[]).map(v=>'<p>'+e(clock(v.time))+'　'+(v.reason?'보완 요청　'+e(v.reason):'수정본 보관')+'</p>').join('');
  const extra=previous?.report;
@@ -118,7 +120,7 @@ function render({entry,contracts,edits={},reply={},previous,kind,savedBy='',at=n
  ${receiptInfo}${trail}<h2>${t?'검토 의견과 반론':'두 방식으로 찾은 문단'}</h2>
  ${t&&!t.checks.sourceAndValue?'<div class="aside">검증되지 않은 AI 답변이 있어 문구 반영을 멈췄습니다. 아래는 검토 이력입니다.</div>':''}
  ${reasoning}${deviceInfo}
- ${changes?'<h2>상호 검증 후 바뀐 요청</h2><table><thead><tr><th>제안한 역할</th><th>처음 문안</th><th>반영한 문안</th></tr></thead><tbody>'+changes+'</tbody></table>':''}
+ ${changes?'<h2>상호 검증 후 바뀐 요청</h2>'+(r.changes.some(x=>x.key==='election')?'<p>기존 H5 인용과 별도로 제한 기간을 대조해 요청 문안을 구성했습니다.</p>':'')+'<table><thead><tr><th>제안한 역할</th><th>처음 문안</th><th>반영한 문안</th></tr></thead><tbody>'+changes+'</tbody></table>':''}
  ${r.applied.length?'<p>담당자가 시험 후 적용한 문구　'+e(r.applied.map(k=>R.policies[k].title).join(' · '))+'</p>':''}
  ${follow}${foot}</section>
  <section>${header('03','자료 요청서')}<h1>${contracts?'계약별 문안':edits.reason?'보완 요청 문안':edits.text?'수정한 문안':'영문 초안'} <span class="flag">미발송</span></h1>

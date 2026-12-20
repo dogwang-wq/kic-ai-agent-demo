@@ -113,7 +113,7 @@ function apply(r,d,canEdit){
  if(r.calc?.matches)add('ledger','각 금액에 대응하는 원장 항목','the ledger reference for each amount');
  add('signature','서명자의 권한 근거','evidence of the signatory’s authority');
  if(r.caseId===0&&r.rows.some(t=>t.id==='H5')){
-  add('exception','한도 상향 선택을 증명하는 통지서 사본','a copy of the election notice, if applicable')
+  add('exception','제한이 끝난 뒤 한도 상향을 선택했다면 통지서 사본','a copy of any election notice issued after the restriction expired')
  }else if(!r.main?.above&&r.main?.relation!=='도달')add('exception','예외 조항의 번호와 적용 기간','the relevant clause and effective period of any exception, if applicable');
  if(!addition.length){d.message='상호 검증에서 더할 조건이 없어 기존 요청을 유지했습니다.';return}
  const best=addition.find(q=>!first.includes(q.k))||addition[0];

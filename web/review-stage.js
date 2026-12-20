@@ -62,7 +62,7 @@ function describe(entry,compact=false){
  }
  const exception=!![b,c].some(t=>t?.issue==='exception');
  const numeric=full&&n<3?'본문과 표 '+r.rows.length+'행에서 보고 비율과 산출표를 찾고 있어요.':ok?'보고 비율은 <strong>'+esc(p.amount)+'</strong>예요.':boyd?'공시 비용과 실제 가산액을 구분해요.':p?.a?'보고값의 기준과 단위를 확인해요.':'보고 비율을 확인할 근거가 부족해요.';
- const clause=full&&n<3?'기준일에 적용되는 약정과 면제 조건을 확인하고 있어요.':ok?(hain?'기본 한도 <strong>'+esc(p.bound)+'</strong>는 적격 인수 후 높일 수 있어요.':'약정 한도는 <strong>'+esc(p.bound)+'</strong>예요.'):boyd?'가산 조건과 비용 분류를 대조해요.':p?.l?'약정의 적용 기간과 조건을 확인해요.':'적용 한도를 확인할 근거가 부족해요.';
+ const clause=full&&n<3?'기준일에 적용되는 약정과 면제 조건을 확인하고 있어요.':ok?(hain?'기본 한도 <strong>'+esc(p.bound)+'</strong>의 상향 제한을 확인합니다.':'약정 한도는 <strong>'+esc(p.bound)+'</strong>예요.'):boyd?'가산 조건과 비용 분류를 대조해요.':p?.l?'약정의 적용 기간과 조건을 확인해요.':'적용 한도를 확인할 근거가 부족해요.';
  const pending=d.stage==='queued';
  const cross=n===2;
  const line=(i,f,summary,refs)=>{
@@ -90,7 +90,7 @@ function describe(entry,compact=false){
  if(ok)spot=n===0&&!pending?'actual':n===1?b?'terms':'actual':n===2?'both':'';
  if(n===2){
   if(d.stage==='recheck')title='어느 분기에 적용되는지 다시 확인하고 있어요';
-  if(hain&&exception)title='회사가 한도 상향을 선택했을까요?';
+  if(hain&&exception)title='한도 상향 제한이 끝났습니까?';
   out+=row(2,d.stage==='recheck'?'Sonnet이 두 의견을 보지 않고 관련 원문만 다시 읽고 있어요.':'첫 의견에 필요한 증빙이 원문에 있는지 확인하고 있어요.',button('agents','검토 과정'));
  }
  if(n===3){
@@ -106,7 +106,7 @@ function describe(entry,compact=false){
   }else if(ok&&p.relation==='at'){
    title='기재된 비율이 한도에 도달했어요';reason='반올림 전 금액과 기준을 확인해야 해요.';
   }else if(hain&&exception&&missing){
-   title='한도 상향을 선택한 기록이 필요해요';reason='약정은 한도 상향을 허용해요. 인수 완료일과 선택 기록은 확인되지 않았어요.';
+   title='완화기간 종료일을 확인해야 합니다';reason='완화기간과 종료 직후 두 회계분기에는 상향을 선택할 수 없습니다.';
   }else if(nov){
    title='서명된 준수확인서가 필요해요';reason='공시만으로는 약정에서 정한 서명자의 권한을 확인할 수 없어요.';
   }else if(boyd){

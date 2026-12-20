@@ -8,6 +8,29 @@ const snapshot='2026-12-16';
 const OPEN=()=>G.KicOpenItems||(typeof module==='object'?require('./open-items.js'):null);
 const STD=G.KicForm||require('./standard.js');
 const db=G.KicFilings || require('./filings.json');
+// Second Amendment sections 1.2, 1.6 supplement. Separate from the original AI inputs.
+const relief71=Object.freeze({
+  "restriction": ", and (B) the Company shall not have the ability to elect to further increase the maximum Consolidated Secured Leverage Ratio in connection with any Specified Acceptable Acquisition during the Relief Period and for the two (2) full fiscal quarters ending immediately following the Relief Period Termination Date)",
+  "definition": "“Relief Period” means the period commencing on the First Amendment Effective Date and continuing until the date (such earlier date, the “Relief Period Termination Date”) which is the earlier to occur of: (a) the date specified as the “Relief Period Termination Date” in a written notice from the Company to the Administrative Agent (which written notice shall be delivered to the Administrative Agent five (5) Business Days prior to the “Relief Period Termination Date” specified in such notice) and (b) the date on which both (i) the financial statements required by Section 6.01(b) and (ii) the Compliance Certificate required by Section 6.02(a), in each case, for the fiscal quarter ending March 31, 2025, shall have been delivered to the Administrative Agent by the Company (or, if earlier, the date on which such statements and certificate were required to be delivered to the Administrative Agent pursuant to such Sections).",
+  "rule": "완화기간과 종료 직후 온전한 두 회계분기에는 인수에 따른 한도 상향을 선택할 수 없습니다.",
+  "dates": "조기 종료 통지서의 지정일과 2025년 3월 분기 재무제표 및 준수확인서를 모두 제출한 날 중 빠른 날이 종료일입니다. 제출기한이 실제 제출일보다 이르면 기한을 적용합니다.",
+  "limit": "2024년 12월 말은 완화 한도표의 마지막 분기입니다. 완화기간 종료일은 증빙으로 확인해야 합니다.",
+  "baseKo": "완화기간 종료일 증빙과 인수 예외의 적용 가능 여부",
+  "baseEn": "evidence of the Relief Period Termination Date and whether the two full fiscal quarters restricting an acquisition-related increase had elapsed",
+  "ko": "완화기간 종료일 증빙과 제한 해제 시 인수 완료일, 한도 상향 선택 여부와 적용 분기",
+  "en": "evidence of the Relief Period Termination Date and, only if the restriction had expired, the acquisition closing date, any election to raise the limit and the applicable quarters"
+});
+function context71(p){
+ const original=db.passages.find(q=>q.id==='H5');
+ if(!original||p?.id!=='H5'||p.quarantined||p.file!==original.file||p.text!==original.text)return null;
+ return relief71;
+}
+function secured71(row,loan){
+ const doc=G.KicLibrary?.find(x=>x.id==='H'),x=row?.input;
+ return !!(doc&&x?.rawSource61===doc.sha&&x.name===doc.name&&x.period===doc.date&&
+   row?.report?.rows?.[0]?.full&&loan?.basis==='SECURED'&&Number(loan.cap)===4.25&&
+   !loan.scanOnly&&row.book?.loans?.includes(loan));
+}
 const training={
  term:['약정은 분기 말 순차입금 비율을 상한 이내로 유지한다','한도는 3.00배를 넘을 수 없다','재무 약정 변경 효력 발효 적용일','허용된 인수 직후 한도 인상을 선택하는 경우','최대 레버리지 약정 비율 상한 기준','The contract shall not permit leverage ratio to exceed 3.00 to 1.00','Credit agreement section 5. Maximum covenant at each quarter end','Borrower may elect to increase the maximum leverage ratio after acquisition','Limitation under the Second Amendment shall be greater than 4.0','provided that the maximum total ratio for the relief period is amended'],
  reported:['회사는 분기말 약정을 지켰다고 보고했다','당기 보고 비율은 2.35배입니다','공시 실적 연결 레버리지 비율 기재값','보고서상 총자본 대비 부채는 21.8%였다','실적 비율 실제값 당분기 부채비율','as of December the Company was in compliance with all financial covenants','Reported quarter end leverage ratio was 4.00x','The secured leverage and interest coverage ratios were 3.10:1 and 4.00:1, respectively','Our net debt to capitalization ratio as of September was 30%','Financial results for the quarter ended. Reported ratio of 2.2x'],
@@ -131,9 +154,11 @@ function answer(r,query,requests,values){
   const clause=(r.caseId??r.i)===0&&r.termsReady&&r.rows.find(x=>x.id==='H5')?.text;
   const m=clause&&clause.match(/may elect to increase.+?\(i\) (\d+\.\d+):1\.00 for the first four fiscal quarters.+?\(ii\) (\d+\.\d+):1\.00 for the first two fiscal quarters/);
   if(!m||r.flags.length||r.l==null)return halt('인수 예외 한도를 확정할 수 없습니다.','기준일에 유효한 약정, 예외 조항과 변경 이력을 먼저 대조하세요.');
-  return result('상향을 선택했다면 처음 네 분기는 '+m[1]+'배, 다음 두 분기는 '+m[2]+'배입니다.',[
-   '적격 인수가 끝난 다음부터 계산합니다. 예외 적용이 확인되기 전에는 기본 한도 '+num(r.l,r.unit)+'로 비교합니다.',
-   '이 분기에 어느 한도가 적용되는지 판단하려면 인수 완료일, 상향 선택 기록과 적용 분기를 확인해야 합니다.'],['H5','H2','H4'],{follow:'priority'})
+  const evidence=context71(r.rows.find(x=>x.id==='H5'));
+  if(!evidence)return halt('한도 상향의 적용을 확인할 수 없습니다.','변경약정의 제한 조항과 효력부터 확인하세요.');
+  return result('완화기간 종료일을 확인하기 전에는 기본 한도 '+num(r.l,r.unit)+'로 대조합니다.',[
+   evidence.rule,evidence.limit,
+   '먼저 조기 종료 통지와 제출 자료를 확인합니다. 제한이 해제되고 적격 인수 후 상향을 선택한 경우에만 처음 네 분기는 '+m[1]+'배, 다음 두 분기는 '+m[2]+'배입니다.'],['H5','H2','H4'],{follow:'priority'})
  }
  if(kind==='priority'||kind==='open'){
   if(!requests.length)return halt('회신 대조 목록이 비어 있습니다.','요청서에 번호가 있는 항목을 추가하고 보관하세요.');
@@ -577,8 +602,7 @@ function analyze(input){
   if(!ok('H6'))ask(0,'담보부 레버리지 산식 원문','the contractual definition of the Consolidated Secured Leverage Ratio');
   else if(!calc||calc.error||!eligible||flags.length)ask(0,'담보부 순부채와 최근 네 분기 약정 EBITDA','a reconciliation of secured net debt and trailing four-quarter Consolidated EBITDA',['H6']);
   else ask(0,'산출표 원장 대사와 작성자 확인','a tie-out of the calculation inputs to the source ledger and sign-off by the preparer',[calc.n.id,calc.d.id]);
-  if(ok('H5')&&!input.fromPublicInput)ask(1,'인수 예외 선택 여부와 적용 기간','any election to increase the limit after a qualifying acquisition and its period of application',['H5']);
-  else if(ok('H5'))ask(1,'적격 인수 완료일과 한도 상향 선택 여부, 적용 분기','the completion date of any qualifying acquisition, whether the company elected to raise the limit, and the fiscal quarters covered by any such election',['H5']);
+  if(ok('H5'))ask(1,input.fromPublicInput?relief71.ko:relief71.baseKo,input.fromPublicInput?relief71.en:relief71.baseEn,['H5']);
   if(ok('H7'))ask(1,'프로젝트별 가산액과 중복 여부','project-level add-backs under clause (a)(xiii) and confirmation that amounts are not counted twice',['H7']);
   if(ok('H8','H7'))ask(1,'가산 전 EBITDA의 20% 상한 계산','the 20% aggregate cap calculation on EBITDA before clause (a)(xiii) add-backs',['H8']);
   else ask(1,'가산 대상과 상한 조항 원문','the eligible add-back categories and the applicable cap clause');
@@ -604,7 +628,7 @@ function analyze(input){
  if(i===3&&!form)ask(1,'적용 조항과 약정 원문·개정본의 효력 발생일','the relevant clause and effective dates of the signed agreement and any amendments, with copies if not already provided',claims.filter(c=>c.key==='limit').map(c=>c.id).slice(0,1));
  if(flags.length&&!form&&!comparisonVerified)ask(1,'상충·미확인 자료의 원본과 정정 이력','original source documents and the reconciliation or correction history');
  const general=i===0&&!ok('H6')?'담보부 레버리지의 산식을 원문에서 확인할 수 없습니다.':i===0?'담보부 순부채와 최근 네 분기 약정 EBITDA를 대조해야 합니다.':i===1?(ok('N3')?'공시와 서명된 확인서의 제출 의무를 각각 대조해야 합니다.':'서명과 제출 조건이 담긴 약정 원문을 확인해야 합니다.'):i===2?'공시한 비용 전액이 약정상 가산액이라는 근거가 없습니다.':'기재된 값과 원본 증빙의 일치 여부를 확인해야 합니다.';
- const reason=i===0?(ok('H5')?'적격 인수 후 한도를 높이기로 선택했는지 확인해야 합니다.':'인수 예외를 판단할 한도 원문이 빠졌습니다.'):i===1?(ok('N3')?'분기보고서를 제출해도 임원이 서명한 확인서의 제출 여부는 따로 확인해야 합니다.':'서명과 제출 요건이 적힌 원문이 빠졌습니다.'):i===2?(ok('B3')?'자본 프로젝트 관련 비용으로 적절히 분류됐는지 확인해야 합니다.':'개장 전 비용 정의가 없어 가산 범위를 정할 수 없습니다.'):general;
+ const reason=i===0?(ok('H5')?'완화기간 종료일과 상향 제한이 끝난 시점을 먼저 확인해야 합니다.':'인수 예외를 판단할 한도 원문이 빠졌습니다.'):i===1?(ok('N3')?'분기보고서를 제출해도 임원이 서명한 확인서의 제출 여부는 따로 확인해야 합니다.':'서명과 제출 요건이 적힌 원문이 빠졌습니다.'):i===2?(ok('B3')?'자본 프로젝트 관련 비용으로 적절히 분류됐는지 확인해야 합니다.':'개장 전 비용 정의가 없어 가산 범위를 정할 수 없습니다.'):general;
  const firstIssue=form&&!form.closed?form.reason:comparisonVerified&&main?.above?'보고 비율이 기본 한도를 넘습니다. 예외나 면제 조건을 확인하세요.':comparisonVerified&&main?.relation==='도달'?'보고 비율과 한도가 같습니다. 반올림 전 금액을 확인하세요.':flags[0]||form?.reason||(!termsReady?'기준일 당시 약정 원문이 부족합니다.':a==null?'당기 약정 비율이 자료에 없습니다.':i===1?'서명된 확인서가 제출됐는지 알 수 없습니다.':calc?.ratio!=null?'계산한 비율과 보고값이 같습니다. 원장과 서명을 확인하세요.':'서명된 확인서와 산출표가 필요합니다.');
  const factsLine=a!=null?((i===3?'입력 비율 ':'공시 비율 ')+value+(main?' · '+(termsReady?'기본 한도 ':'한도 후보 ')+cap:'')):cost!=null?'개장 전 비용 '+(cost*100)+'만 달러 · 당기 비율 미확인':'당기 비율 미확인'+(l==null?'':' · 기본 한도 '+cap);
  const numericHeading=main?.above?'기본 한도 '+gap+' 초과':main?.relation==='도달'?'기본 한도 도달':'기본 한도까지 '+gap;
@@ -655,7 +679,7 @@ function rehearse(i,kind){
  });
  return {kind,i,results,passed:results.every(r=>r.pass)&&kind!=='all',example:rule.works(baseline)?rule.line(baseline):'',title:rule.title};
 }
-const api={suspicious,scope,publicMatch,publicText,answer,questionType,digits,quarterMargins,filed,snapshot,refreshText,inspectForm,analyze,arithmetic,asRows,dateList,detected,task,rehearse,policies,emphasis,reviewOne,compareOne,names,units,idset,db,metric,num,labelName,predict,training};
+const api={context71,secured71,relief71,suspicious,scope,publicMatch,publicText,answer,questionType,digits,quarterMargins,filed,snapshot,refreshText,inspectForm,analyze,arithmetic,asRows,dateList,detected,task,rehearse,policies,emphasis,reviewOne,compareOne,names,units,idset,db,metric,num,labelName,predict,training};
 if(typeof module==='object'&&module.exports)module.exports=api;
 else G.KicReview=api;
 })(globalThis);

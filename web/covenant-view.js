@@ -150,6 +150,10 @@ function collect(f,rows){
 }
 function request(v,k,lang='ko'){
  if(!v?.op)return '';
+ if(v.relief71&&v.basis==='SECURED'&&k===(v.tasks?.includes('effective')?'effective':'waiver')){
+  const detail=G.KicReview.relief71;
+  return lang==='ko'?'약정 변경 내역과 '+detail.ko:'all amendments and '+detail.en;
+ }
  if(k==='agreement'&&conflict(v,'breach'))return lang==='ko'?'위반 여부를 확인할 조항과 위반 통지, 치유 기한 및 이행 내역':'the covenant clause, any non-compliance notices, applicable cure periods and evidence of remediation';
  if(k==='agreement'&&conflict(v,'trigger'))return lang==='ko'?'검사 의무가 발생하는 조건과 기준일 현재 해당 조건의 충족 여부를 확인할 자료':'the testing trigger and evidence of whether it was met on the measurement date, including utilization or balances where applicable';
  if(k==='agreement'&&conflict(v,'dispute'))return lang==='ko'?'확인서 철회나 이의 제기 내역, 유효한 준수확인서와 재산정 근거':'the current signed compliance certificate, details of any withdrawal or dispute and the reconciled calculation';

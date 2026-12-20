@@ -113,6 +113,12 @@ async function run(){
  }
  const h1=A.review({i:0},src.H_adaptive,src);
  test(h1.changes.some(x=>x.key==='election')&&h1.draft.toLowerCase().includes('closing date'),'두 답을 대조한 뒤 인수 완료일 반영');
+ const extra71=R.context71(R.idset(0).find(p=>p.id==='H5'));
+ test(extra71.restriction.includes('two (2) full fiscal quarters')&&extra71.definition.includes('March 31, 2025'),'H5 뒤 제한 조항과 종료일 정의');
+ test(!R.context71({id:'H5',text:'추정'})&&!R.context71({...R.idset(0).find(p=>p.id==='H5'),quarantined:true}),'다른 입력에 보충 근거 연결 금지');
+ test(h1.draft.includes('Relief Period Termination Date')&&h1.draft.indexOf('only if the restriction had expired')<h1.draft.indexOf('closing date')&&h1.draft.includes('only if the restriction had expired'),'종료일과 제한 해제 확인 뒤에만 인수 완료일 요청');
+ test(!ask(0,'H5를 제외하고 검토').draft.includes('Relief Period Termination Date'),'한도 원문 제외 시 해당 한도 예외도 배제');
+ test(!ask(1,'검토').draft.includes('Relief Period')&&!ask(2,'검토').draft.includes('Relief Period'),'다른 차주의 요청서 분리');
  test(!h.draft.toLowerCase().includes('closing date'),'단순 규칙만으로 교차 제안을 꾸미지 않음');
  test(h1.permission.recommendations.some(x=>x.key==='election'&&x.newRoles.includes('counter')),'첫 주장과 새 제안을 구분');
  for(const k of ['H_contract','N_contract','H_future']){
