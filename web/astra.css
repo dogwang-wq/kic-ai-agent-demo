@@ -1,0 +1,452 @@
+/* GPT-6 Codex · AI 심의관 / desktop + touch */
+@font-face{font-family:astraPre;src:url('pre.woff2') format('woff2');font-weight:100 900;font-display:swap}
+#astra{
+  --text:#101e37;--sub:#53637d;--dim:#63718a;--blue:#214ee2;--rule:#dde3ee;--pale:#edf2ff;
+  --pad:clamp(24px,3.3vw,66px);--side:clamp(245px,19.4vw,315px);
+  color:var(--text);background:#fff;font:450 15px/1.5 astraPre,pre,-apple-system,sans-serif;letter-spacing:-.019em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;
+  display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100dvh;position:relative;isolation:isolate;text-align:left
+}
+#astra[hidden],#astra [hidden]{display:none!important}
+#astra,#astra *,#astra *:before,#astra *:after{box-sizing:border-box}
+#astra h1,#astra h2,#astra p{margin:0}
+#astra .ax-btn,#astra input,#astra textarea{appearance:none;color:inherit;letter-spacing:inherit;background:none;border:0;border-radius:0;font:inherit;letter-spacing:inherit;margin:0;padding:0;box-shadow:none}
+#astra .ax-btn{display:inline-flex;gap:7px;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;filter:none;transition:background-color .15s,color .15s,border-color .15s;min-width:0;text-align:inherit}
+#astra .ax-btn:disabled{cursor:default;opacity:.58}
+#astra .ax-btn:focus-visible,#astra input:focus-visible{outline:3px solid #709bff;outline-offset:2px}
+#astra .ax-ic{width:18px;height:18px;display:inline-block;vertical-align:middle;flex:none}
+#astra .ax-mobile,#astra .ax-side .ax-menu,#astra .ax-backdrop{display:none}
+#astra .ax-side{display:flex;flex-direction:column;position:sticky;top:0;align-self:start;height:100dvh;overflow:auto;scrollbar-width:thin;background:#f6f8fc;border-right:1px solid var(--rule);padding:0 clamp(14px,1.35vw,24px)}
+#astra .ax-side>*{flex:none}
+#astra .ax-sidehead,#astra .ax-brand,#astra .ax-inbox,#astra .ax-firm,#astra .ax-small,#astra .ax-operator,#astra .ax-top,#astra .ax-shortcuts,#astra .ax-values,#astra .ax-status,#astra .ax-discHead,#astra .ax-bar{display:flex;align-items:center}
+#astra .ax-sidehead{justify-content:space-between;height:clamp(72px,10.4vh,109px);padding:0 8px}
+#astra .ax-brand{font-weight:795;font-size:22px;letter-spacing:-.055em;gap:9px}
+#astra .ax-logo{width:34px;height:34px}
+#astra .ax-new,#astra .ax-send{color:white;background:#214de2;font-weight:680;border-radius:10px;box-shadow:0 2px 4px #1736a418,inset 0 0 0 1px #042cb42e}
+#astra .ax-new{min-height:45px;font-size:15px}
+#astra .ax-new:hover,#astra .ax-send:hover{background:#123bca}
+#astra .ax-cases{margin-top:clamp(18px,3.55vh,40px)}
+#astra .ax-inbox{font-weight:650;color:#4e607a;font-size:14px;gap:6px;margin:0 3px 7px 12px}
+#astra .ax-inbox b{color:var(--blue);font-weight:700}
+#astra .ax-search{width:34px;height:33px;margin-left:auto;border-radius:7px;color:var(--sub)}
+#astra #astraSearch{background:#fff;padding:9px 13px;border:1px solid var(--rule);border-radius:9px;font-size:14px;width:100%;margin-bottom:8px}
+#astra .ax-case{width:100%;display:block;padding:clamp(12px,1.72vh,20px) 14px;border:1px solid transparent;letter-spacing:-.02em;border-radius:11px}
+#astra .ax-case+.ax-case{margin-top:3px}
+#astra .ax-case:hover,#astra .ax-link:hover,#astra .ax-search:hover{background:#eaf0fb;color:#103dc2}
+#astra .ax-case[aria-pressed=true]{color:#143db8;background:#e6edff;border-color:#cddaff}
+#astra .ax-firm{line-height:1.3;font-size:17px;justify-content:space-between;letter-spacing:-.032em}
+#astra .ax-firm b{font-weight:710}
+#astra .ax-firm svg{height:15px;width:15px;opacity:0}
+#astra .ax-case:hover .ax-firm svg,#astra .ax-case[aria-pressed=true] .ax-firm svg{opacity:1}
+#astra .ax-todo{color:#34445d;display:block;font-size:14px;margin:4px 0 9px}
+#astra .ax-small{gap:7px;color:#5f6d85;justify-content:space-between;font-size:12px;line-height:1.4}
+#astra .ax-small span{color:#885000;font-weight:620}
+#astra [data-case="2"] .ax-small span{color:#5e41a8}
+#astra .ax-empty{padding:15px;color:var(--sub);font-size:14px}
+#astra .ax-tools{border-top:1px solid var(--rule);padding:clamp(12px,2.2vh,25px) 0;margin-top:clamp(14px,2.7vh,33px)}
+#astra .ax-link,#astra .ax-operator{width:100%;height:clamp(40px,4.95vh,51px);border-radius:8px;justify-content:flex-start;padding:0 15px;gap:12px;font-size:15px;font-weight:560;color:#344660}
+#astra .ax-link svg{color:#586e8f}
+#astra .ax-operator{font-size:14px;border-top:1px solid var(--rule);border-radius:0;margin-top:auto;height:66px}
+#astra .ax-operator span{font-size:12px;font-weight:500;color:var(--dim);margin-left:auto}
+
+#astra .ax-main{padding:0 var(--pad) clamp(16px,3.2vh,42px);width:100%;max-width:1360px;margin:0 auto;min-width:0;display:flex;flex-direction:column}
+#astra .ax-top{justify-content:space-between;gap:20px;min-height:clamp(90px,13.6vh,136px);padding:18px 0}
+#astra .ax-heading h1{font:730 clamp(29px,2.55vw,41px)/1.15 astraPre,pre,sans-serif;letter-spacing:-.048em;color:#0e1c35}
+#astra .ax-heading>div{color:var(--sub);display:flex;align-items:center;gap:12px;margin-top:6px;font-size:14px;font-weight:520}
+#astra .ax-heading time{display:flex;align-items:center;gap:12px;letter-spacing:0}
+#astra .ax-heading time:after{content:"";height:12px;width:1px;background:#c2ccdc}
+#astra .ax-shortcuts{gap:9px}
+#astra .ax-outline{font-size:14px;font-weight:560;padding:0 15px;height:39px;border:1px solid #d8dfeb;color:#2c405e;border-radius:9px;box-shadow:0 1px 2px #08296808}
+#astra .ax-outline:hover{color:var(--blue);border-color:#bacbfa;background:#f6f8ff}
+#astra .ax-outline svg{width:16px;height:16px}
+#astra .ax-hero{position:relative;display:grid;isolation:isolate;grid-template-columns:minmax(304px,34%) minmax(0,1fr);gap:clamp(16px,2.2vw,46px);padding:clamp(24px,3.3vh,38px) clamp(24px,2.6vw,45px);border-radius:19px;color:#f8fbff;background:radial-gradient(ellipse 39% 100% at 62% 92%,#123080a6,transparent),radial-gradient(ellipse 65% 125% at 88% 40%,#13367f,#091e4b 55%,transparent),linear-gradient(122deg,#101f40,#081436 60%);box-shadow:inset 0 0 0 1px #193363,0 8px 16px -10px #14306850;overflow:hidden;min-height:clamp(292px,35.2vh,390px)}
+#astra .ax-hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(circle,#9cb8ff36 .72px,transparent .9px);background-size:15px 15px;mask-image:linear-gradient(90deg,transparent 29%,black 53%,black 89%,transparent 100%)}
+#astra .ax-verdict{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+#astra .ax-status{color:#ffce82;font-size:14px;gap:6px;font-weight:670;line-height:1.4}
+#astra .ax-status svg{width:17px;height:17px;stroke-width:2}
+#astra .ax-metric{font-weight:650;letter-spacing:-.047em;font-size:clamp(26px,2.26vw,40px);line-height:1.13;margin:clamp(7px,1.2vh,14px) 0 9px}
+#astra .ax-metric b{letter-spacing:-.057em;font-size:1.76em;font-weight:690;line-height:1;margin:0 .055em 0 .03em;color:#fff}
+#astra[data-case="2"] .ax-metric{font-size:clamp(20px,1.9vw,30px)}
+#astra .ax-values{line-height:1.4;flex-wrap:wrap}
+#astra .ax-value{gap:6px;color:#bfceeb;font-size:clamp(14px,1.02vw,17px)}
+#astra .ax-value+.ax-value:before{content:"";width:1px;height:12px;margin:0 10px 0 14px;background:#536183}
+#astra .ax-value b{color:#fff;font-weight:660}
+#astra .ax-value .ax-ic{width:13px;height:13px;color:#90afdc;margin-left:-3px}
+#astra .ax-verdict p{color:#d6e0f6;font-size:clamp(14px,1.04vw,17px);line-height:1.55;max-width:385px;margin:clamp(13px,1.6vh,20px) 0 clamp(17px,2.5vh,30px)}
+#astra .ax-primary{color:#112852;font-size:15px;font-weight:690;gap:18px;height:43px;background:white;padding:0 17px;border-radius:9px}
+#astra .ax-primary:hover{background:#e6f0ff;color:#103ec3}
+#astra .ax-primary .ax-ic{width:17px;height:17px;stroke-width:2}
+
+#astra .ax-value:hover b,#astra .ax-column:hover span{text-decoration:underline;text-underline-offset:4px}
+#astra .ax-bars{display:flex;flex-direction:column;gap:32px;justify-content:center;padding:0 2% 0 9%}
+#astra .ax-column{display:block}
+#astra .ax-column span{font-weight:600;display:flex;justify-content:space-between;align-items:baseline;font-size:16px}
+#astra .ax-column b{font-size:23px}
+#astra .ax-column i{display:block;margin-top:9px;height:26px;background:repeating-linear-gradient(115deg,transparent 0 3px,#08183d55 3px 4px),linear-gradient(90deg,#224edf,#85f1ff);border-radius:3px}
+#astra .ax-column+.ax-column i{background:repeating-linear-gradient(115deg,transparent 0 3px,#08183d55 3px 4px),linear-gradient(90deg,#6945e9,#ccb2ff)}
+
+#astra .ax-discussion{padding:clamp(23px,3.7vh,44px) 1px clamp(23px,3.55vh,50px)}
+#astra .ax-discHead{gap:13px;padding:0 0 clamp(12px,1.65vh,20px);border-bottom:1px solid #ccd6e7}
+#astra .ax-discHead h2{font-size:clamp(20px,1.54vw,25px);font-weight:730;letter-spacing:-.042em;line-height:1.32;color:#11223e}
+#astra .ax-discHead>span{display:flex;align-items:center;gap:7px;color:var(--dim);font-weight:490;font-size:13px}
+#astra .ax-all,#astra .ax-end{margin-left:auto;gap:4px;color:var(--blue);font-weight:580;font-size:14px;flex:none}
+#astra .ax-all svg,#astra .ax-end svg{width:14px;height:14px}
+#astra .ax-all:hover,#astra .ax-end:hover{color:#0536c1;text-decoration:underline;text-underline-offset:4px}
+#astra .ax-turn{display:flex;align-items:center;border-bottom:1px solid #e1e6ef;gap:14px;position:relative}
+#astra .ax-turn:hover{background:#f8faff}
+#astra .ax-said{min-height:clamp(68px,8.25vh,92px);display:grid;grid-template-columns:40px 69px 45px minmax(0,1fr);width:100%;gap:12px;align-items:center;justify-content:start;padding:12px 0;text-align:left}
+#astra .ax-orbit{width:38px;height:38px;display:block}
+#astra .ax-said strong{font-weight:680;font-size:16px;letter-spacing:-.035em;white-space:nowrap}
+#astra .ax-said:hover strong{color:#1743c5}
+#astra .ax-said span{padding:3px 7px;border-radius:5px;font-size:12px;line-height:1.4;font-weight:670;background:#eaf1ff;color:#1b4cca;justify-self:start}
+#astra .ax-turn:nth-child(2) .ax-said span{color:#6c35bf;background:#f2ecff}
+#astra .ax-turn:nth-child(3) .ax-said span{color:#006c59;background:#def6ee}
+#astra .ax-said div{grid-column:4;line-height:1.55;font-size:clamp(15px,1.08vw,17px);color:#273a56;font-weight:465}
+#astra .ax-said div b{font-weight:680;color:#12284e}
+#astra .ax-turn:first-child .ax-said div b{color:#bc4a0d}
+#astra .ax-end{color:#4a5f7e;min-width:93px;justify-content:flex-end;font-size:13px;padding:10px 0}
+#astra .ax-compose{border:1px solid #bfceeb;box-shadow:0 4px 18px #2446930e,0 1px 3px #24469309;border-radius:17px;margin-top:auto;padding:15px 16px 13px 21px;background:#fff}
+#astra .ax-compose:focus-within{border-color:#6488f8;box-shadow:0 0 0 3px #3869ff17}
+#astra #astraPrompt{display:block;resize:none;width:100%;margin:0;outline:none;line-height:1.5;min-height:32px;padding:1px 0;font-size:16px;font-weight:470;max-height:130px;field-sizing:content}
+#astra #astraPrompt::placeholder{color:#65748c;opacity:1}
+#astra .ax-bar{margin-top:7px;gap:22px}
+#astra .ax-attach,#astra .ax-suggest{font-weight:560;font-size:14px;color:#45597b;min-height:35px}
+#astra .ax-attach:hover,#astra .ax-suggest:hover{color:var(--blue)}
+#astra .ax-bar .ax-ic{height:17px;width:17px}
+#astra .ax-send{font-size:14px;gap:12px;margin-left:auto;height:40px;padding:0 17px}
+#astra .ax-send svg{stroke-width:2}
+
+@media(min-width:901px){
+  #astra .ax-main{padding-bottom:clamp(14px,2.3vh,32px)}
+  #astra .ax-top{min-height:clamp(81px,13.1vh,132px);padding:13px 0}
+  #astra .ax-discussion{padding:clamp(20px,3.4vh,39px) 1px clamp(19px,3.25vh,45px)}
+  #astra .ax-said{min-height:clamp(63px,7.98vh,89px)}
+}
+@media(min-width:901px) and (max-width:1200px){
+  #astra{--side:225px;--pad:22px}
+  #astra .ax-side{padding-inline:10px}
+  #astra .ax-hero{padding-inline:22px;grid-template-columns:minmax(265px,37%) minmax(0,1fr);gap:10px}
+
+  #astra .ax-said{gap:9px;grid-template-columns:34px 62px 38px minmax(0,1fr)}
+  #astra .ax-said strong{font-size:15px}
+  #astra .ax-turn{gap:8px}
+  #astra .ax-end{min-width:78px}
+  #astra .ax-operator{padding-inline:12px}
+  #astra .ax-said div{font-size:14.5px}
+  #astra .ax-orbit{width:32px;height:32px}
+  #astra .ax-case{padding-inline:12px}
+}
+@media(min-width:901px) and (max-height:850px){
+  #astra .ax-sidehead{height:9.7vh}
+  #astra .ax-operator{height:54px}
+  #astra .ax-main{padding-bottom:16px}
+  #astra .ax-top{min-height:12.3vh;padding:12px 0}
+  #astra .ax-hero{min-height:34.3vh;padding-block:clamp(17px,2.7vh,24px)}
+  #astra .ax-verdict p{margin-block:12px 17px}
+  #astra .ax-discussion{padding-block:clamp(17px,2.85vh,26px)}
+  #astra .ax-discHead{padding-bottom:12px}
+  #astra .ax-said{padding:8px 0;min-height:8.1vh}
+  #astra .ax-compose{padding-block:12px}
+  #astra #astraPrompt{min-height:27px}
+  #astra .ax-bar{margin-top:5px}
+  #astra .ax-send{height:37px}
+}
+@media(min-width:901px) and (max-height:760px){
+  #astra .ax-case{padding-block:10px}
+  #astra .ax-new{min-height:41px}
+  #astra .ax-todo{margin-block:3px 5px}
+  #astra .ax-cases{margin-top:15px}
+  #astra .ax-tools{margin-top:15px;padding:10px 0}
+  #astra .ax-link{height:38px}
+  #astra .ax-operator{height:48px}
+  #astra .ax-top{min-height:85px;padding-block:10px}
+  #astra .ax-heading h1{font-size:29px}
+  #astra .ax-hero{min-height:243px;padding-block:17px}
+  #astra .ax-metric{font-size:26px;margin:5px 0}
+  #astra .ax-verdict p{font-size:14px;margin:10px 0 12px}
+  #astra .ax-primary{height:39px}
+  #astra .ax-discussion{padding-block:17px}
+  #astra .ax-discHead{padding-bottom:10px}
+  #astra .ax-said{padding-block:6px;min-height:57px}
+}
+@media(max-width:900px){
+  #astra{display:block;--pad:24px}
+  #astra .ax-mobile{display:flex;align-items:center;justify-content:space-between;padding-inline:calc(var(--pad) - 9px);border-bottom:1px solid var(--rule);height:58px}
+  #astra .ax-brand{font-size:18px;gap:7px;letter-spacing:-.035em}
+  #astra .ax-logo{width:28px;height:28px}
+  #astra .ax-menu,#astra .ax-side .ax-menu{display:inline-flex;width:38px;height:38px}
+  #astra .ax-menu svg{width:21px;height:21px}
+  #astra .ax-side{position:fixed;left:0;top:0;width:min(295px,89vw);z-index:5;display:none;overscroll-behavior:contain;box-shadow:4px 0 25px #0a235830}
+  #astra .ax-sidehead{height:60px}
+  #astra .ax-new{min-height:40px}
+  #astra .ax-case{padding-block:12px}
+  #astra .ax-cases{margin-top:14px}
+  #astra .ax-tools{margin-top:12px;padding-block:9px}
+  #astra .ax-operator{height:52px}
+  #astra .ax-todo{margin-bottom:4px}
+  #astra.ax-open .ax-side{display:flex}
+  #astra.ax-open .ax-backdrop{display:block;position:fixed;inset:0;background:#0e193f66;z-index:4}
+  #astra .ax-top{min-height:0;padding:19px 0}
+  #astra .ax-hero{gap:18px;padding:22px;grid-template-columns:minmax(246px,39%) minmax(0,1fr);min-height:264px}
+
+  #astra .ax-value{font-size:13px;gap:4px}
+  #astra .ax-value+.ax-value:before{margin:0 6px 0 9px}
+  #astra .ax-said{gap:8px;grid-template-columns:34px 61px 38px minmax(0,1fr);min-height:66px}
+  #astra .ax-said strong{font-size:15px}
+  #astra .ax-said div{font-size:14.5px}
+  #astra .ax-end{min-width:auto}
+  #astra .ax-orbit{width:32px;height:32px}
+  #astra .ax-discussion{padding:21px 0}
+  #astra .ax-discHead{padding-bottom:10px}
+}
+@media(max-width:700px){
+  #astra{--pad:14px;min-height:100dvh}
+  #astra .ax-mobile{height:48px}
+  #astra .ax-main{padding-bottom:14px}
+  #astra .ax-top{display:block;padding:13px 3px 9px}
+  #astra .ax-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  #astra .ax-heading h1{font-size:clamp(21px,6.4vw,27px);white-space:nowrap}
+  #astra .ax-heading>div{margin:0;gap:4px;font-size:12px}
+  #astra .ax-heading time{gap:5px;letter-spacing:-.015em}
+  #astra .ax-heading time:after{height:9px}
+  #astra .ax-shortcuts{margin-top:4px;justify-content:space-between;padding-right:0}
+  #astra .ax-outline{background:none;border:0;box-shadow:none;padding:0;gap:5px;height:31px;font-size:13px;font-weight:540;color:#435878}
+  #astra .ax-outline svg{width:15px;height:15px}
+  #astra .ax-hero{display:block;padding:18px 17px 14px;min-height:0;border-radius:15px}
+  #astra .ax-status{font-size:13px;gap:5px}
+  #astra .ax-status svg{width:15px;height:15px}
+  #astra .ax-primary{position:absolute;top:13px;right:15px;gap:6px;padding-inline:11px;height:32px;font-size:13px;border-radius:7px}
+  #astra .ax-primary svg{width:15px;height:15px}
+  #astra .ax-metric{font-size:21px;line-height:1.1;margin:11px 0 5px}
+  #astra .ax-metric b{font-size:1.74em}
+  #astra .ax-verdict p{font-size:13.5px;margin:8px 0 0;line-height:1.45;max-width:none}
+
+  #astra .ax-bars{gap:10px;margin:9px 0;padding:0}
+  #astra .ax-column span{font-size:13px}
+  #astra .ax-column b{font-size:16px}
+  #astra .ax-column i{height:14px;margin-top:4px}
+  #astra .ax-discHead{gap:9px;border-bottom:0;padding-bottom:4px}
+  #astra .ax-discHead h2{font-size:17px}
+  #astra .ax-discHead>span{font-size:12px}
+  #astra .ax-discHead time{display:none}
+  #astra .ax-discussion{padding:17px 3px 13px}
+  #astra .ax-all,#astra .ax-end{font-size:12px;gap:1px}
+  #astra .ax-turn{display:block;border:0}
+  #astra .ax-said{grid-template-columns:26px auto 1fr;gap:1px 7px;padding:7px 0 4px}
+  #astra .ax-said strong{font-size:14px}
+  #astra .ax-said span{padding:1px 5px;font-size:11px}
+  #astra .ax-said div{grid-column:2/-1;font-size:13.5px;line-height:1.45;color:#2d405e}
+  #astra .ax-orbit{width:25px;height:25px}
+  #astra .ax-end{position:absolute;right:0;top:3px;height:32px;padding-left:11px}
+  #astra .ax-compose{padding:10px 10px 9px 13px;border-radius:14px}
+  #astra #astraPrompt{font-size:15px;min-height:25px;line-height:1.45}
+  #astra #astraPrompt::placeholder{font-size:13.5px}
+  #astra .ax-bar{gap:13px;margin-top:6px}
+  #astra .ax-attach,#astra .ax-suggest{font-size:12px;gap:4px;min-height:33px}
+  #astra .ax-bar .ax-ic{width:15px;height:15px}
+  #astra .ax-send{font-size:13px;gap:6px;padding-inline:11px;height:35px;border-radius:8px}
+}
+@media(max-width:440px){
+  #astra .ax-heading>div{display:block;text-align:right;line-height:1.32}
+  #astra .ax-heading time{display:block}
+  #astra .ax-heading time:after{display:none}
+}
+@media(max-width:360px){
+  #astra{--pad:9px}
+  #astra .ax-hero{padding-inline:13px}
+
+  #astra .ax-discussion{padding-inline:2px}
+  #astra .ax-bar{gap:9px}
+  #astra .ax-attach,#astra .ax-suggest{gap:2px}
+  #astra .ax-send{padding-inline:8px}
+  #astra .ax-primary{right:12px}
+  #astra .ax-status{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #astra .ax-btn{transition:none}
+}
+
+#astra #astraPrompt{height:auto}
+@media(max-width:360px){
+  #astra .ax-top{padding-block:8px 6px}
+  #astra .ax-hero{padding-block:15px 12px}
+  #astra .ax-primary{top:10px}
+  #astra .ax-discussion{padding-top:13px}
+  #astra .ax-said{padding-block:5px 3px}
+  #astra .ax-discHead{padding-bottom:2px}
+  #astra .ax-end{top:1px}
+  #astra .ax-said div{line-height:1.4}
+}
+
+
+/* 공시 비율에서 약정 한도까지의 구간. 두 행은 같은 x축을 공유한다. */
+#astra[data-case="0"] .ax-hero:before{display:none}
+#astra .ax-chart{
+  --report:#87e2ff;--cap:#ffd28a;--excess:#ffac99;
+  --date:clamp(62px,5.85vw,96px);--number:clamp(98px,8.85vw,146px);
+  --tag:clamp(15px,1.22vw,19px);--type:clamp(13px,1.04vw,17px);
+  --base:clamp(20px,2.4vh,30px);
+  display:grid;grid-template-rows:auto minmax(120px,1fr) auto;position:relative;min-width:0;
+  padding:1px 0 0;line-height:1.2;container-type:inline-size;container-name:cutChart;
+}
+#astra .ax-hTitle,#astra .ax-hMath,#astra .ax-hReasons,#astra .ax-hReasons .ax-btn{display:flex;align-items:center;justify-content:space-between}
+#astra .ax-hTitle{color:#d5e4ff;gap:4px;font-size:clamp(16px,1.24vw,21px);font-weight:560;letter-spacing:-.032em}
+#astra .ax-hTitle strong{color:white;font-size:1.12em;margin-left:3px;letter-spacing:-.03em;font-weight:710}
+#astra .ax-chart[data-view="stress"] .ax-hTitle strong{font-size:.84em;margin-left:8px;color:var(--report)}
+#astra .ax-hToggle{height:35px;gap:7px;padding:0 11px;white-space:nowrap;font-size:clamp(13px,1vw,16px);font-weight:630;color:#e3edff;background:#adcfff16;border:1px solid #adcdff66;border-radius:8px}
+#astra .ax-hToggle:hover,#astra .ax-hToggle[aria-pressed=true]{color:#fff;border-color:#cbeaffaa;background:#4777e05c}
+#astra .ax-hToggle svg{width:16px;height:16px}
+#astra #ax-plot{position:relative;display:grid;grid-template-rows:1fr 1fr;padding-bottom:var(--base);margin-top:9px;margin-bottom:12px}
+#astra .ax-hGuides{position:absolute;inset:6px var(--number) var(--base) var(--date);pointer-events:none}
+#astra .ax-hGuides span{position:absolute;top:0;bottom:0;width:1px;background:repeating-linear-gradient(transparent 0 3px,#c9deff44 3px 6px)}
+#astra .ax-hGuides i{font-size:clamp(11.5px,.9vw,14px);position:absolute;top:calc(100% + 4px);left:0;transform:translateX(-50%);font-style:normal;letter-spacing:0;font-weight:460;color:#b4c9eb;white-space:nowrap}
+#astra .ax-hRow{position:relative;display:grid;align-items:center;grid-template-columns:var(--date) minmax(0,1fr) var(--number);min-width:0}
+#astra .ax-hDate{justify-self:start;position:relative;top:6px;font-size:var(--type);font-weight:580;letter-spacing:-.01em;color:#d8e4ff;white-space:nowrap}
+#astra .ax-hShort{display:none}
+#astra .ax-hTrack{position:relative;height:100%;min-width:0}
+#astra .ax-hScale{display:block;width:100%;height:24px;overflow:visible;position:absolute;top:64%;transform:translateY(-50%);color:#63ccff}
+#astra .ax-hMark{stroke:var(--report)}
+#astra .ax-hCap{stroke:var(--cap)}
+#astra .ax-tight .ax-hLength{color:#ffd280}
+#astra .ax-excess .ax-hLength{color:#ff8d7c}
+#astra .ax-excess .ax-hMark{stroke:var(--excess)}
+#astra .ax-hPoint{position:absolute;top:64%;width:0;overflow:visible}
+#astra .ax-hTag{position:absolute;bottom:6px;left:0;font-size:var(--tag);line-height:1.15;font-weight:675;white-space:nowrap;padding:3px;letter-spacing:-.015em}
+#astra .ax-hTag:hover,#astra .ax-hNumber:hover b,#astra .ax-hReasons .ax-btn:hover{text-decoration:underline;text-underline-offset:3px}
+#astra .ax-hRate .ax-hTag,#astra .ax-excess .ax-hBound .ax-hTag{left:auto;right:2px}
+#astra .ax-hBound .ax-hTag,#astra .ax-excess .ax-hRate .ax-hTag{right:auto;left:2px}
+#astra .ax-wide .ax-hTag{left:0;right:auto;transform:translateX(-50%);bottom:8px}
+#astra .ax-hRate .ax-hTag,#astra .ax-hReasons .ax-rise{color:var(--report)}
+#astra .ax-hBound .ax-hTag,#astra .ax-hReasons .ax-cut{color:var(--cap)}
+#astra .ax-excess .ax-hRate .ax-hTag,#astra .ax-excess .ax-hDate,#astra .ax-hMath b{color:var(--excess)}
+#astra .ax-hNumber{display:flex;align-items:baseline;justify-content:flex-end;gap:0;position:relative;justify-self:end;letter-spacing:-.03em;color:#d0e0ff;white-space:nowrap}
+#astra .ax-hNumber b{font-size:clamp(21px,1.92vw,33px);line-height:1;font-weight:700;letter-spacing:-.045em}
+#astra .ax-hNumber em{font-style:normal;font-size:var(--type);font-weight:600;margin-left:2px}
+#astra .ax-hNumber small{position:absolute;top:calc(-100% + 10px);right:0;font-size:clamp(11px,.91vw,14px);font-weight:520;letter-spacing:-.01em}
+#astra .ax-hNumber svg{width:13px;height:13px;position:absolute;top:calc(-100% + 10px);right:0}
+#astra .ax-remain small{right:15px}
+#astra .ax-tight .ax-hNumber{color:var(--cap)}
+#astra .ax-excess .ax-hNumber{color:var(--excess)}
+#astra .ax-chart[data-view="stress"] .ax-hNumber b{font-size:clamp(19px,1.68vw,28px)}
+#astra .ax-hMath,#astra .ax-hReasons{border-top:1px solid #9fbdeb47;padding-top:12px;font-size:var(--type);font-weight:540;gap:12px;min-height:39px}
+#astra .ax-hReasons{justify-content:center;gap:clamp(24px,3.3vw,74px)}
+#astra .ax-hReasons .ax-btn{gap:7px}
+#astra .ax-hReasons b{font-size:1.1em;font-weight:660}
+#astra .ax-hReasons .ax-btn:before{content:"";width:3px;height:14px;background:currentColor}
+#astra .ax-hReasons .ax-ic{width:13px;height:13px;opacity:.88;margin-left:-4px}
+#astra .ax-hMath{color:#d1dfff;justify-content:flex-start;gap:5px}
+#astra .ax-hMath span{margin-left:auto}
+@container cutChart (max-width:500px){
+  #astra #ax-plot{--date:56px;--number:83px}
+  #astra .ax-hFull{display:none}
+  #astra .ax-hShort{display:inline}
+  #astra .ax-hTitle{font-size:15.5px}
+  #astra .ax-hToggle{font-size:13px;height:31px;padding-inline:9px}
+  #astra .ax-chart[data-view="stress"] #ax-plot{--date:65px;--number:90px}
+  #astra .ax-hMath{font-size:12px}
+  #astra .ax-hDate{font-size:13px}
+}
+@container cutChart (max-width:375px){
+  #astra #ax-plot{--date:44px;--number:64px;--base:17px;margin:4px 0 5px}
+  #astra .ax-chart[data-view="stress"] #ax-plot{--date:54px;--number:67px}
+  #astra .ax-hTitle{font-size:13.5px}
+  #astra .ax-hTitle strong{margin-left:1px;font-size:1em}
+  #astra .ax-hToggle{font-size:11.5px;height:25px;gap:3px;padding-inline:6px;border-radius:6px}
+  #astra .ax-hToggle svg{width:13px;height:13px}
+  #astra .ax-hNumber b{font-size:18px}
+  #astra .ax-hNumber em{font-size:11px;margin-left:1px}
+  #astra .ax-chart[data-view="stress"] .ax-hNumber b{font-size:14.5px}
+  #astra .ax-hNumber small,#astra .ax-hNumber svg{font-size:10px;top:-12px}
+  #astra .ax-hNumber svg{height:10px;width:10px}
+  #astra .ax-remain small{right:10px}
+  #astra .ax-hNumber{top:4px}
+  #astra .ax-hGuides i{font-size:10px;top:calc(100% + 2px)}
+  #astra .ax-hDate{font-size:11.5px;letter-spacing:-.018em}
+  #astra .ax-chart[data-view="stress"] .ax-hDate{font-size:10.5px}
+  #astra .ax-hTag{font-size:13px;padding:3px 1px;bottom:2px}
+  #astra .ax-wide .ax-hTag{bottom:3px}
+  #astra .ax-hScale{height:15px}
+  #astra .ax-hReasons,#astra .ax-hMath{border:0;padding-top:0;min-height:18px;font-size:11.5px;gap:9px}
+  #astra .ax-hReasons .ax-btn{gap:4px}
+  #astra .ax-hReasons .ax-btn:before{height:10px;width:2px}
+  #astra .ax-hReasons .ax-ic{width:11px;height:11px;margin-left:-2px}
+  #astra .ax-hMath{font-size:10.5px;white-space:nowrap;letter-spacing:-.04em;gap:3px}
+}
+@media(max-width:700px){
+  #astra .ax-chart{grid-template-rows:auto minmax(96px,1fr) auto;min-height:clamp(142px,36vw,196px);margin:12px 0 1px}
+}
+@media(max-width:360px){
+  #astra .ax-chart{grid-template-rows:auto minmax(90px,1fr) auto;min-height:134px;margin:8px 0 0}
+}
+
+#astra .ax-excess .ax-hDate span{display:block}
+#astra .ax-excess .ax-hDate{top:3px;font-size:min(var(--type),14px)}
+@container cutChart (max-width:375px){#astra .ax-excess .ax-hDate{top:2px;font-size:10.5px}}
+
+/* 수직 투영은 두 보고 시점의 원인별 차액을 담는다. */
+#astra .ax-hMap{pointer-events:none;position:absolute;inset:0 var(--number) var(--base) var(--date)}
+#astra .ax-hFields{position:absolute;inset:27% 0 25%}
+#astra .ax-hRuler{display:block;position:absolute;inset:0;width:100%;height:100%}
+#astra .ax-hField-0{color:var(--report)}
+#astra .ax-hField-1{color:#fff}
+#astra .ax-hField-2{color:var(--cap)}
+#astra .ax-hMap .ax-hCatch{position:absolute;pointer-events:auto;display:flex;top:0;height:100%;z-index:1;color:var(--report)}
+#astra .ax-hMap .ax-hCatch:hover{background:linear-gradient(#ffffff17,transparent 55%)}
+#astra .ax-hMap .ax-hCatch:last-child{color:var(--cap)}
+#astra .ax-hMap .ax-hCatch:first-of-type span,#astra .ax-hMap .ax-hCatch:last-child span{position:relative;display:block;width:100%;height:1.5px;background:currentColor}
+#astra .ax-hMap .ax-hCatch span:before{content:"";position:absolute;right:0;width:8px;height:8px;top:50%;transform:translateY(-50%) rotate(45deg);border-top:1.5px solid;border-right:1.5px solid}
+#astra .ax-hMap .ax-hCatch:last-child span{transform:scaleX(-1)}
+#astra .ax-hMap .ax-hCatch:nth-child(3) span{display:none}
+#astra .ax-hMap .ax-hCatch:nth-child(3){z-index:3}
+#astra .ax-hMap .ax-hCatch:hover span{color:white}
+#astra .ax-chart[data-view="quarters"] .ax-wide .ax-hScale,#astra .ax-chart[data-view="quarters"] .ax-wide .ax-hPoint{top:54%}
+#astra .ax-chart[data-view="quarters"] .ax-tight .ax-hScale,#astra .ax-chart[data-view="quarters"] .ax-tight .ax-hPoint{top:50%}
+#astra .ax-chart[data-view="quarters"] .ax-tight .ax-hTag{bottom:auto;top:4px}
+#astra .ax-chart[data-view="quarters"] .ax-hDate{top:1px}
+#astra .ax-chart[data-view="quarters"] .ax-hNumber{top:8px}
+#astra .ax-chart[data-view="quarters"] .ax-hLength{color:#c5e5ff}
+#astra .ax-chart[data-view="quarters"] .ax-tight .ax-hLength{color:#ffe295}
+#astra .ax-chart[data-view="quarters"] .ax-hGuides{top:1px}
+#astra .ax-hMap:has(.ax-hCatch:first-of-type:hover) .ax-hField:not(.ax-hField-0),
+#astra .ax-hMap:has(.ax-hCatch:last-child:hover) .ax-hField:not(.ax-hField-2){opacity:.45}
+@container cutChart (max-width:375px){
+  #astra .ax-hMap .ax-hCatch:first-of-type span,#astra .ax-hMap .ax-hCatch:last-child span{width:100%;height:1px}
+  #astra .ax-hMap .ax-hCatch span:before{width:5px;height:5px;border-width:1px}
+  #astra .ax-chart[data-view="quarters"] .ax-tight .ax-hTag{top:0}
+  #astra .ax-chart[data-view="quarters"] .ax-hNumber{top:4px}
+  #astra .ax-chart[data-view="quarters"] .ax-hGuides i{top:calc(100% + 4px)}
+}
+
+#astra .ax-hDelta{display:none;white-space:nowrap}
+#astra .ax-hDeltaRate,#astra .ax-hDeltaRate strong{color:var(--report)}
+#astra .ax-hDeltaBound,#astra .ax-hDeltaBound strong{color:var(--cap)}
+#astra .ax-chart[data-view="quarters"]:has(.ax-hReported:focus-visible,.ax-rise:focus-visible) .ax-hMain,
+#astra .ax-chart[data-view="quarters"]:has(.ax-hLimit:focus-visible,.ax-cut:focus-visible) .ax-hMain{display:none}
+#astra .ax-chart[data-view="quarters"]:has(.ax-hReported:focus-visible,.ax-rise:focus-visible) .ax-hDeltaRate,
+#astra .ax-chart[data-view="quarters"]:has(.ax-hLimit:focus-visible,.ax-cut:focus-visible) .ax-hDeltaBound{display:block}
+@media(hover:hover){
+  #astra .ax-chart[data-view="quarters"]:has(.ax-hReported:hover,.ax-rise:hover,.ax-hLimit:hover,.ax-cut:hover,.ax-hCatch[data-passage]:hover) .ax-hMain{display:none}
+  #astra .ax-chart[data-view="quarters"]:not(:has(.ax-hLimit:focus-visible,.ax-cut:focus-visible)):has(.ax-hReported:hover,.ax-rise:hover,.ax-hCatch[data-passage="H1"]:hover) .ax-hDeltaRate,
+  #astra .ax-chart[data-view="quarters"]:not(:has(.ax-hReported:focus-visible,.ax-rise:focus-visible)):has(.ax-hLimit:hover,.ax-cut:hover,.ax-hCatch[data-passage="H2"]:hover) .ax-hDeltaBound{display:block}
+  #astra .ax-chart[data-view="quarters"]:has(.ax-hReported:hover,.ax-rise:hover,.ax-hCatch[data-passage="H1"]:hover) .ax-hCatch[data-passage="H2"],
+  #astra .ax-chart[data-view="quarters"]:has(.ax-hLimit:hover,.ax-cut:hover,.ax-hCatch[data-passage="H2"]:hover) .ax-hCatch[data-passage="H1"]{opacity:.35}
+}
+@container cutChart (max-width:375px){#astra .ax-hDelta{font-size:12px}}
+
+@container cutChart (max-width:375px){
+  #astra .ax-chart[data-view="quarters"] .ax-wide .ax-hTag{bottom:2px;padding-top:0}
+  #astra .ax-chart[data-view="quarters"] #ax-plot{margin-top:6px}
+}
+
+@media(max-width:700px){
+  #astra .ax-chart[data-view="quarters"] .ax-wide .ax-hTag{bottom:2px;padding-top:0}
+  #astra .ax-chart[data-view="quarters"] .ax-tight .ax-hTag{top:0;padding-bottom:0}
+  #astra .ax-chart[data-view="quarters"] .ax-hGuides i{top:calc(100% + 5px)}
+  #astra .ax-chart[data-view="quarters"] .ax-tight .ax-hTag:after,
+  #astra .ax-chart[data-view="quarters"] .ax-wide .ax-hTag:after{content:"";position:absolute;inset:0 -2px -4px}
+}
+
+@media(min-width:438px) and (max-width:700px){
+  #astra .ax-chart[data-view="quarters"] .ax-tight .ax-hTag{padding-top:0}
+  #astra .ax-chart[data-view="quarters"] .ax-hTag{font-size:14px}
+}
+

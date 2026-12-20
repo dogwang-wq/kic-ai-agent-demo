@@ -1,0 +1,10 @@
+{
+  "type": "public-reply.v1",
+  "id": "demo-rbl-01",
+  "company": "NATURAL RESOURCE PARTNERS LP",
+  "period": "2016-06-30",
+  "facility": "RBL Facility",
+  "borrower": "NRP Oil and Gas LLC",
+  "fixture": true,
+  "text": "수신 경로를 확인하는 시험 자료예요. 실제 기관이나 차주가 작성한 회신이 아니에요.\n서명된 확인서가 들어오지 않은 상태를 재현해요."
+}

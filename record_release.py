@@ -1,0 +1,2 @@
+# GPT-6 Codex · 공개 NRP 자료와 2026년 12월 18일 검토 응답
+DIGEST='51c11b0bd026875412c533e76eebe356d89fbaac6f0a8c77fed51e145130d232'

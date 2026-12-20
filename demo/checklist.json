@@ -1,0 +1,1606 @@
+{
+  "model": "GPT-6 Codex",
+  "cases": [
+    {
+      "id": "H",
+      "tests": [
+        {
+          "facility": "Fourth Amended and Restated Credit Agreement (Revolver + Term Loans)",
+          "borrower": "The Hain Celestial Group, Inc.",
+          "metric": "Consolidated secured leverage ratio",
+          "direction": "max",
+          "actual": "4.23",
+          "limit": "4.25",
+          "unit": "x",
+          "condition": "2025-03-31 제2차 변경 적용. 2025-05-05 제3차 변경은 2025-06-30~2026-03-31 상한 4.75배, 2026-06-30 4.50배, 2026-09-30 이후 4.25배.",
+          "refs": [
+            "U15",
+            "U1373",
+            "U1374",
+            "U1383",
+            "U3288",
+            "U3289",
+            "U3297",
+            "U1376",
+            "U3293",
+            "U3686",
+            "U3687"
+          ],
+          "note": "MD&A의 첫 번째 실적. 제2차 변경상 상한은 2023-09-30까지 5.00배, 2023-12-31까지 5.25배, 2024-12-31까지 5.00배, 이후 4.25배였다. 회사가 약정 기준 준수를 공시했다.",
+          "basis": "SECURED",
+          "history": false
+        },
+        {
+          "facility": "Fourth Amended and Restated Credit Agreement (Revolver + Term Loans)",
+          "borrower": "The Hain Celestial Group, Inc.",
+          "metric": "Consolidated leverage ratio",
+          "direction": "max",
+          "actual": "4.23",
+          "limit": "6.00",
+          "unit": "x",
+          "condition": "2025-03-31 연결 기준. 후속 담보부 비율 변경을 적용하지 않는다.",
+          "refs": [
+            "U15",
+            "U1373",
+            "U1374",
+            "U1383",
+            "U3288",
+            "U3289",
+            "U3297",
+            "U3293"
+          ],
+          "note": "MD&A의 두 번째 실적. 담보부와 숫자가 같아도 분리한다. 회사가 약정 기준 준수를 공시했다.",
+          "basis": "TOTAL",
+          "history": false
+        },
+        {
+          "facility": "Fourth Amended and Restated Credit Agreement (Revolver + Term Loans)",
+          "borrower": "The Hain Celestial Group, Inc.",
+          "metric": "Consolidated interest coverage ratio",
+          "direction": "min",
+          "actual": "3.22",
+          "limit": "2.50",
+          "unit": "x",
+          "condition": "2025-03-31 연결 기준. 약정에 따라 산출한 이자보상비율.",
+          "refs": [
+            "U15",
+            "U1373",
+            "U1374",
+            "U1383",
+            "U3288",
+            "U3289",
+            "U3297"
+          ],
+          "note": "MD&A의 세 번째 실적. 회사가 준수를 공시했다. 다른 두 비율과 달리 하한을 적용한다.",
+          "basis": "INTEREST_COVERAGE",
+          "history": false
+        }
+      ],
+      "other": [
+        {
+          "note": "일부 미국 자회사가 보증하고 회사와 주요 미국 자회사의 자산, 자회사 지분 및 지식재산권 등에 예외를 두고 담보를 설정한다. 가용액은 약정 준수를 전제로 한다.",
+          "refs": [
+            "U1373",
+            "U3288",
+            "U3297"
+          ]
+        },
+        {
+          "note": "제3차 변경으로 회전 한도는 $800.0 million에서 $700.0 million으로 줄고 대출 가산금리도 바뀌었다. 이 금리 수치는 이자보상비율과 구별한다.",
+          "refs": [
+            "U3293",
+            "U3294",
+            "U3295",
+            "U3688",
+            "U3689"
+          ]
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/910406/000095017025065632/hain-20250331.htm",
+      "name": "Hain Celestial",
+      "period": "2025-03-31"
+    },
+    {
+      "id": "18",
+      "tests": [
+        {
+          "facility": "Opco Credit Facility (A&R Revolving Credit Facility)",
+          "borrower": "NRP (Operating) LLC (Opco)",
+          "metric": "Leverage ratio (consolidated indebtedness / consolidated EBITDDA)",
+          "direction": "max",
+          "actual": "2.84",
+          "limit": "4.0",
+          "unit": "x",
+          "condition": "2016-06-30과 남은 계약 기간에 제1차 변경 상한 적용.",
+          "refs": [
+            "U262",
+            "U263",
+            "U512",
+            "U514",
+            "U516",
+            "U523",
+            "U820",
+            "U898",
+            "U1198",
+            "U1252"
+          ],
+          "note": "Opco 기준 준수 공시. EBITDDA는 원문 표기다.",
+          "basis": "TOTAL",
+          "history": false
+        },
+        {
+          "facility": "Opco Credit Facility (A&R Revolving Credit Facility)",
+          "borrower": "NRP (Operating) LLC (Opco)",
+          "metric": "Fixed charge coverage ratio (consolidated EBITDDA / consolidated fixed charges)",
+          "direction": "min",
+          "actual": "5.67",
+          "limit": "3.5",
+          "unit": "x",
+          "condition": "2016-06-30. 분모는 연결 이자비용과 리스비용의 합계.",
+          "refs": [
+            "U262",
+            "U263",
+            "U512",
+            "U514",
+            "U516",
+            "U523",
+            "U820",
+            "U898",
+            "U1198"
+          ],
+          "note": "회전대출 항목에서 Opco의 고정비 보상비율 실적과 준수를 공시했다.",
+          "basis": "FIXED_CHARGE",
+          "history": false
+        },
+        {
+          "facility": "Opco Senior Notes (Note Purchase Agreements)",
+          "borrower": "NRP (Operating) LLC (Opco)",
+          "metric": "Leverage ratio (consolidated indebtedness / consolidated EBITDDA)",
+          "direction": "max",
+          "actual": "2.84",
+          "limit": "4.0",
+          "unit": "x",
+          "condition": "최근 4개 분기. 2016-06-30 회전대출과 사모사채를 함께 묶은 Opco 채무약정에도 같은 상한과 실적을 공시했다.",
+          "refs": [
+            "U262",
+            "U263",
+            "U512",
+            "U531",
+            "U532",
+            "U533",
+            "U534",
+            "U820",
+            "U898",
+            "U1198",
+            "U537"
+          ],
+          "note": "U263·U898에서 두 계약을 함께 설명했다. 3.75배 초과 시 일부 회차의 금리를 가산하는 조건과 구별한다.",
+          "basis": "TOTAL",
+          "history": false
+        },
+        {
+          "facility": "Opco Senior Notes (Note Purchase Agreements)",
+          "borrower": "NRP (Operating) LLC (Opco)",
+          "metric": "Debt secured by certain liens and debt of subsidiaries / consolidated net tangible assets",
+          "direction": "max",
+          "actual": null,
+          "limit": "10",
+          "unit": "%",
+          "condition": "2016-06-30. 특정 담보부채와 자회사 부채에 연결 순유형자산 대비 한도를 둔다.",
+          "refs": [
+            "U262",
+            "U263",
+            "U512",
+            "U531",
+            "U532",
+            "U533",
+            "U534",
+            "U820",
+            "U898",
+            "U1198",
+            "U535"
+          ],
+          "note": "Opco의 준수 진술만 있다. 사채 계약상 실제 비중은 못 찾음.",
+          "basis": "ASSET_DEBT",
+          "history": false
+        },
+        {
+          "facility": "Opco Senior Notes (Note Purchase Agreements)",
+          "borrower": "NRP (Operating) LLC (Opco)",
+          "metric": "Fixed charge coverage ratio (consolidated EBITDDA / consolidated fixed charges)",
+          "direction": "min",
+          "actual": null,
+          "limit": "3.5",
+          "unit": "x",
+          "condition": "2016-06-30. 사채의 분모는 연결 이자비용과 운용리스비용의 합계다.",
+          "refs": [
+            "U262",
+            "U263",
+            "U512",
+            "U531",
+            "U532",
+            "U533",
+            "U534",
+            "U820",
+            "U898",
+            "U1198",
+            "U523",
+            "U536"
+          ],
+          "note": "Opco의 준수 진술은 있다. 회전대출 문단의 5.67배는 사채 전용 수치로 명시되지 않았고 여기서는 운용리스로 범위를 적어 별도 실적은 못 찾음.",
+          "basis": "FIXED_CHARGE",
+          "history": false
+        },
+        {
+          "facility": "RBL Facility (reserve-based revolver)",
+          "borrower": "NRP Oil and Gas LLC",
+          "metric": "Total leverage ratio (total debt / EBITDAX)",
+          "direction": "max",
+          "actual": "3.98",
+          "limit": "4.5",
+          "unit": "x",
+          "condition": "제4차 변경으로 2016-03-31 4.0배, 2016-06-30 4.5배. 이후 3.5배로 복귀할 예정이었으나 7월 전액 상환.",
+          "refs": [
+            "U262",
+            "U545",
+            "U546",
+            "U548",
+            "U551",
+            "U801",
+            "U820",
+            "U897",
+            "U549"
+          ],
+          "note": "중단사업에 속한 단독 차주가 6월 말 준수를 공시했다. 모회사와 다른 자회사는 보증하지 않았다.",
+          "basis": "TOTAL",
+          "history": false
+        },
+        {
+          "facility": "RBL Facility (reserve-based revolver)",
+          "borrower": "NRP Oil and Gas LLC",
+          "metric": "Current ratio",
+          "direction": "min",
+          "actual": "2.61",
+          "limit": "0.75",
+          "unit": "x",
+          "condition": "제4차 변경으로 2016-03-31과 2016-06-30 모두 0.75배. 이후 1.0배로 복귀할 예정이었으나 7월 전액 상환.",
+          "refs": [
+            "U262",
+            "U545",
+            "U546",
+            "U548",
+            "U551",
+            "U801",
+            "U820",
+            "U897",
+            "U550"
+          ],
+          "note": "중단사업 차주의 6월 말 준수 실적이다. 상환 이후의 현행 의무로 보지 않는다.",
+          "basis": "CURRENT",
+          "history": false
+        }
+      ],
+      "other": [
+        {
+          "note": "NRP와 NRP Finance의 9.125% Senior Notes는 신규 부채 발생 시 직전 4개 온전한 회계분기의 연결 고정비 보상비율 2.0배 이상 등 제한을 둔다. 정기 유지약정은 없다고 명시했다.",
+          "refs": [
+            "U262",
+            "U509",
+            "U510",
+            "U820",
+            "U897",
+            "U508"
+          ]
+        },
+        {
+          "note": "Opco 회전대출은 추가 부채, 담보권, 투자, 자산매각과 기업결합을 제한한다. 자산취득에는 수치 미공개 유동성 조건이 붙는다. 사채와의 교차부도 조항이 있고, NRP Trona LLC는 해당 담보 범위에서 제외한다.",
+          "refs": [
+            "U529",
+            "U530",
+            "U898"
+          ]
+        },
+        {
+          "note": "Opco는 제1차 변경 후 총 $300.0 million 한도에서 자산을 매각할 수 있고 순현금의 75%를 회전대출이나 사채 상환에 쓴다. 회전 한도는 $260.0 million에서 2016-12-31 $210.0 million, 2017-06-30 $180.0 million, 2017-12-31 $150.0 million으로 축소한다. 약정액의 66.7%를 보유한 대주의 동의로 각각 최장 90일 미룰 수 있고 연기 시 분배가 제한된다.",
+          "refs": [
+            "U517",
+            "U518"
+          ]
+        },
+        {
+          "note": "8.38%와 8.92% Opco 사채는 분기 말 레버리지 3.75배 초과 시 다음 두 분기와 초과 지속 기간에 연 2.00%를 추가한다. 2016-06-30까지 초과가 없었다.",
+          "refs": [
+            "U537"
+          ]
+        },
+        {
+          "note": "Opco 사채는 다른 주요 채무의 추가 또는 강화 약정을 편입한다. 제1차 변경 관련 일부 사채권자의 주장과 보상 여부는 미결이다.",
+          "refs": [
+            "U542",
+            "U898"
+          ]
+        },
+        {
+          "note": "Opco 약정 위반을 치유하거나 면제받지 못해 채무가 가속되면 NRP 사채도 교차부도 위험이 있다. 향후 준수 전망과 면제 추진은 실제 면제와 구분한다.",
+          "refs": [
+            "U264",
+            "U899"
+          ]
+        },
+        {
+          "note": "RBL은 매월 초과현금흐름과 자산매각 순대금으로 상환하고 재차입을 제한했다. 2015년 감사의견의 계속기업 관련 예외로 인한 채무불이행만 면제했다. 7월 전액 상환으로 2016-08-01 $70.0 million, 10-01 $50.0 million의 대출기준액 축소 일정은 적용되지 않았다.",
+          "refs": [
+            "U546",
+            "U547",
+            "U556",
+            "U561",
+            "U801"
+          ]
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1171486/000117148616000059/a2016form10-q2ndquarter.htm",
+      "name": "NATURAL RESOURCE PARTNERS LP",
+      "period": "2016-06-30"
+    },
+    {
+      "id": "29",
+      "tests": [
+        {
+          "facility": "Credit Agreement (revolver + term loan + delayed draw term loan), First Amendment",
+          "borrower": "Helen of Troy Limited 및 자회사 (Helen of Troy Texas Corporation도 계약 당사자, 차주별 역할 미상)",
+          "metric": "Leverage Ratio",
+          "direction": "max",
+          "actual": null,
+          "limit": "4.50",
+          "unit": "x",
+          "condition": "2025-11-25 변경표상 2025-11-30과 2026-02-28~08-31 4.50배, 2026-11-30 4.00배, 2027-02-28~05-31 3.75배, 2027-08-31부터 3.50배. 그날 이후 적격 인수와 약정 준수 등 요건을 충족하면 완화 선택 가능.",
+          "refs": [
+            "U262",
+            "U433",
+            "U439",
+            "U457",
+            "U1191",
+            "U1196",
+            "U1214",
+            "U1322",
+            "U438",
+            "U443",
+            "U444",
+            "U445",
+            "U446",
+            "U447",
+            "U448",
+            "U449",
+            "U450",
+            "U455",
+            "U1195",
+            "U1200",
+            "U1201",
+            "U1202",
+            "U1203",
+            "U1204",
+            "U1205",
+            "U1206",
+            "U1207",
+            "U1210"
+          ],
+          "note": "Olive & June 인수 통지로 기존 3.50배가 2025-11-30까지 4.50배로 높아졌고 변경표도 같은 값을 명시했다. 준수 공시만 있고 실적은 못 찾음. 추가 차입 가능액으로 역산하지 않는다.",
+          "basis": "TOTAL",
+          "history": false
+        },
+        {
+          "facility": "Credit Agreement (revolver + term loan + delayed draw term loan), First Amendment",
+          "borrower": "Helen of Troy Limited 및 자회사 (Helen of Troy Texas Corporation도 계약 당사자, 차주별 역할 미상)",
+          "metric": "Interest Coverage Ratio",
+          "direction": "min",
+          "actual": null,
+          "limit": null,
+          "unit": "x",
+          "condition": "2025-11-25 변경으로 분자가 약정상 연결 EBIT에서 연결 EBITDA로 바뀌었다.",
+          "refs": [
+            "U262",
+            "U433",
+            "U439",
+            "U457",
+            "U1191",
+            "U1196",
+            "U1214",
+            "U1322",
+            "U442",
+            "U1199",
+            "U443",
+            "U444",
+            "U445",
+            "U1202"
+          ],
+          "note": "2025-11-30 준수를 공시했다. 하한과 실제 비율은 모두 못 찾음. 4.50배는 레버리지 상한이다.",
+          "basis": "INTEREST_COVERAGE",
+          "history": false
+        }
+      ],
+      "other": [
+        {
+          "note": "추가 차입 여력은 총 $135.6 million이고 회전대출 가용액은 $334.5 million이다. 회전 약정 한도는 $750.0 million으로 축소됐다.",
+          "refs": [
+            "U440",
+            "U455",
+            "U1197",
+            "U1210"
+          ]
+        },
+        {
+          "note": "순레버리지 4.00배 이상은 금리 구간이다. 증액 조항의 예상 레버리지 3.25배 미만은 추가 증액 조건이다.",
+          "refs": [
+            "U433",
+            "U436",
+            "U441",
+            "U1191",
+            "U1198"
+          ]
+        },
+        {
+          "note": "2027-08-31까지 일반 투자와 무담보 차입 및 허용 매출채권 금융의 허용액을 줄였다.",
+          "refs": [
+            "U451",
+            "U1208"
+          ]
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/916789/000091678926000009/hele-20251130.htm",
+      "name": "HELEN OF TROY LTD",
+      "period": "2025-11-30"
+    },
+    {
+      "id": "30",
+      "tests": [
+        {
+          "facility": "Senior Revolving Credit Facility",
+          "borrower": "LyondellBasell Industries N.V. + LYB Americas Finance Company LLC",
+          "metric": "Leverage Ratio",
+          "direction": "max",
+          "actual": null,
+          "limit": "4.25",
+          "unit": "x",
+          "condition": "2025-09-30과 12-31 4.25배, 2026-03-31~2027-06-30 4.50배, 2027-09-30 4.25배, 2027-12-31 4.00배, 이후 3.50배. 회사가 조기 종료를 선택할 수 있다.",
+          "refs": [
+            "U458",
+            "U459",
+            "U460",
+            "U461",
+            "U462",
+            "U463",
+            "U464",
+            "U486",
+            "U1136",
+            "U1134",
+            "U1211"
+          ],
+          "note": "2025-09-30 준수를 공시했다. 대출과 신용장 잔액은 없고 실제 레버리지는 못 찾음.",
+          "basis": "TOTAL",
+          "history": false
+        },
+        {
+          "facility": "U.S. Receivables Facility",
+          "borrower": "LyondellBasell 그룹 (미국 자회사와 도산절연 자회사 간 구조, 법적 차주명 미상)",
+          "metric": "Leverage Ratio",
+          "direction": "max",
+          "actual": null,
+          "limit": "4.25",
+          "unit": "x",
+          "condition": "2025-09 변경으로 회전대출의 레버리지 상한 변경을 편입했다. 2025-09-30과 12-31은 4.25배, 2026-03-31부터 4.50배 일정이나 이 계약은 2026-06 만기다.",
+          "refs": [
+            "U458",
+            "U459",
+            "U460",
+            "U461",
+            "U462",
+            "U463",
+            "U464",
+            "U486",
+            "U1136",
+            "U476",
+            "U477",
+            "U1135"
+          ],
+          "note": "잔액이 없어도 편입된 약정은 따로 기록한다. 회사가 채무약정 준수를 공시했고 실제 비율은 못 찾음. 갱신과 만기 후 효력은 확인할 수 없다.",
+          "basis": "TOTAL",
+          "history": false
+        }
+      ],
+      "other": [
+        {
+          "note": "회전대출 변경 시 레버리지 4.00배 이상이면 배당 증액을 제한한다. 주식 희석 상쇄 외의 자사주 매입도 제한한다. 매출채권 계약에 편입했다는 명시는 레버리지 상한 변경에 한정한다.",
+          "refs": [
+            "U465",
+            "U477",
+            "U1136"
+          ]
+        },
+        {
+          "note": "매출채권 대출의 가용액은 적격 채권 기준액에서 대출과 신용장 잔액을 뺀다.",
+          "refs": [
+            "U476",
+            "U1135"
+          ]
+        },
+        {
+          "note": "2035년 만기 보증사채는 중요 자산에 대한 담보부채, 매각 후 리스, 합병과 주요 자산 매각을 제한한다.",
+          "refs": [
+            "U470",
+            "U471"
+          ]
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1489393/000148939325000056/lyb-20250930.htm",
+      "name": "LyondellBasell Industries N.V.",
+      "period": "2025-09-30"
+    },
+    {
+      "id": "31",
+      "tests": [
+        {
+          "facility": "Revolving Credit Facility (Fifth Amended and Restated Credit Agreement, Amendment No. 6)",
+          "borrower": "FMC Corporation (연결 자회사 포함 측정)",
+          "metric": "Leverage ratio (debt / adjusted earnings)",
+          "direction": "max",
+          "actual": "5.67",
+          "limit": null,
+          "unit": "x",
+          "condition": "2026-04-16 변경으로 2026년 1~3분기는 검사하지 않는다. 이후 2027-12-31까지 6.75배, 단계적으로 2029-03-31 3.75배까지 낮춘다.",
+          "refs": [
+            "U500",
+            "U515",
+            "U518",
+            "U519",
+            "U520",
+            "U1098",
+            "U1247"
+          ],
+          "note": "2026-03-31 종료 4개 분기 실적은 공개했다. 6.00배는 종전 상한으로 당기 판정용 현행 한도는 없다. 회사의 포괄적 준수 문구로 이 항목을 통과 처리하지 않는다.",
+          "basis": "TOTAL",
+          "history": false
+        },
+        {
+          "facility": "Revolving Credit Facility (Fifth Amended and Restated Credit Agreement, Amendment No. 6)",
+          "borrower": "FMC Corporation (연결 자회사 포함 측정)",
+          "metric": "Interest coverage ratio (adjusted earnings / interest expense)",
+          "direction": "min",
+          "actual": "3.10",
+          "limit": "2.00",
+          "unit": "x",
+          "condition": "2026-04-16 변경으로 2027-06-30까지 2.00배, 단계적으로 2029-03-31 3.50배까지 높인다.",
+          "refs": [
+            "U500",
+            "U515",
+            "U518",
+            "U519",
+            "U520",
+            "U1098",
+            "U1247"
+          ],
+          "note": "2026-03-31 종료 4개 분기를 새 기준과 비교해 준수를 공시했다. 일반 레버리지 검사 면제를 적용하지 않는다.",
+          "basis": "INTEREST_COVERAGE",
+          "history": false
+        },
+        {
+          "facility": "Revolving Credit Facility (Fifth Amended and Restated Credit Agreement, Amendment No. 6)",
+          "borrower": "FMC Corporation (연결 자회사 포함 측정)",
+          "metric": "Secured leverage ratio (secured debt / adjusted earnings)",
+          "direction": "max",
+          "actual": "1.27",
+          "limit": "3.50",
+          "unit": "x",
+          "condition": "2026-04-16 변경으로 분기 말 상한을 신설했다.",
+          "refs": [
+            "U500",
+            "U515",
+            "U518",
+            "U519",
+            "U520",
+            "U1098",
+            "U1247"
+          ],
+          "note": "회사가 2026-03-31 종료 4개 분기 실적을 신설 상한과 비교해 준수를 공시했다. 개정 전부터 해당 의무가 있었다고 단정하지 않는다.",
+          "basis": "SECURED",
+          "history": false
+        }
+      ],
+      "other": [
+        {
+          "note": "일부 자회사가 보증하고 자산과 지분을 담보로 제공한다. 담보권과 조직 변경 및 차입 제한을 고치고 중요한 자산 이전 제한을 추가했다.",
+          "refs": [
+            "U519",
+            "U1098"
+          ]
+        },
+        {
+          "note": "공시에는 2028년 만기와 2029-03-31까지의 변경 일정이 함께 적혀 있다. 연장 여부와 중간 분기별 수치는 못 찾음.",
+          "refs": [
+            "U500",
+            "U518",
+            "U1098",
+            "U1100"
+          ]
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/37785/000003778526000096/fmc-20260331.htm",
+      "name": "FMC CORP",
+      "period": "2026-03-31"
+    },
+    {
+      "id": "32",
+      "tests": [
+        {
+          "facility": "Revolving Credit Agreement",
+          "borrower": "Millrose Properties, Inc.",
+          "metric": "Leverage Ratio",
+          "direction": "max",
+          "actual": null,
+          "limit": null,
+          "unit": "x",
+          "condition": "분기별 검사. 2025-09-30 대출 잔액이 없고 회사가 모든 약정 준수를 공시했다.",
+          "refs": [
+            "U14",
+            "U1376",
+            "U1378",
+            "U1382",
+            "U2223",
+            "U2227",
+            "U1379",
+            "U2224"
+          ],
+          "note": "상한·실적 못 찾음. 0.30배와 0.40배는 가산금리 경계값이다.",
+          "basis": "TOTAL",
+          "history": false
+        },
+        {
+          "facility": "Revolving Credit Agreement",
+          "borrower": "Millrose Properties, Inc.",
+          "metric": "Interest coverage ratio",
+          "direction": "min",
+          "actual": null,
+          "limit": null,
+          "unit": "x",
+          "condition": "분기별 검사. 2025-09-30 대출 잔액이 없고 회사가 모든 약정 준수를 공시했다.",
+          "refs": [
+            "U14",
+            "U1376",
+            "U1378",
+            "U1382",
+            "U2223",
+            "U2227"
+          ],
+          "note": "하한·실적 못 찾음.",
+          "basis": "INTEREST_COVERAGE",
+          "history": false
+        },
+        {
+          "facility": "Revolving Credit Agreement",
+          "borrower": "Millrose Properties, Inc.",
+          "metric": "Tangible net worth",
+          "direction": "min",
+          "actual": null,
+          "limit": null,
+          "unit": null,
+          "condition": "분기별 검사. 2025-09-30 대출 잔액이 없고 회사가 모든 약정 준수를 공시했다.",
+          "refs": [
+            "U14",
+            "U1376",
+            "U1378",
+            "U1382",
+            "U2223",
+            "U2227"
+          ],
+          "note": "금액 약정이다. 실적과 하한 및 표시 단위는 못 찾음.",
+          "basis": "NET_WORTH",
+          "history": false
+        },
+        {
+          "facility": "DDTL Credit Agreement (Delayed Draw Term Loan Facility, 2025-09-11 종료)",
+          "borrower": "Millrose Properties, Inc.",
+          "metric": "DDTL Leverage Ratio",
+          "direction": "max",
+          "actual": null,
+          "limit": null,
+          "unit": "x",
+          "condition": "과거 분기별 검사. 2025-09-11 의무 전액 상환과 계약 종료로 2025-09-30에는 적용하지 않는다.",
+          "refs": [
+            "U14",
+            "U1387",
+            "U1390",
+            "U2234",
+            "U2238",
+            "U2245",
+            "U1389",
+            "U2235"
+          ],
+          "note": "상한·실적 못 찾음. 0.30배와 0.40배는 가산금리 경계값이다.",
+          "basis": "TOTAL",
+          "history": true
+        },
+        {
+          "facility": "DDTL Credit Agreement (Delayed Draw Term Loan Facility, 2025-09-11 종료)",
+          "borrower": "Millrose Properties, Inc.",
+          "metric": "Interest coverage ratio",
+          "direction": "min",
+          "actual": null,
+          "limit": null,
+          "unit": "x",
+          "condition": "과거 분기별 검사. 2025-09-11 의무 전액 상환과 계약 종료로 2025-09-30에는 적용하지 않는다.",
+          "refs": [
+            "U14",
+            "U1387",
+            "U1390",
+            "U2234",
+            "U2238",
+            "U2245"
+          ],
+          "note": "하한·실적 못 찾음.",
+          "basis": "INTEREST_COVERAGE",
+          "history": true
+        },
+        {
+          "facility": "DDTL Credit Agreement (Delayed Draw Term Loan Facility, 2025-09-11 종료)",
+          "borrower": "Millrose Properties, Inc.",
+          "metric": "Tangible net worth",
+          "direction": "min",
+          "actual": null,
+          "limit": null,
+          "unit": null,
+          "condition": "과거 분기별 검사. 2025-09-11 의무 전액 상환과 계약 종료로 2025-09-30에는 적용하지 않는다.",
+          "refs": [
+            "U14",
+            "U1387",
+            "U1390",
+            "U2234",
+            "U2238",
+            "U2245"
+          ],
+          "note": "금액 약정이다. 실적과 하한 및 표시 단위는 못 찾음.",
+          "basis": "NET_WORTH",
+          "history": true
+        }
+      ],
+      "other": [
+        {
+          "note": "회전대출과 과거 DDTL은 REIT 자격 유지가 필요하다. 담보권과 투자, 자산매각, 특수관계인 거래, 합병, 업종 변경 등을 제한한다. KL이 물러난 후 90일 안에 대주가 수용할 후임을 선임하지 못하면 채무불이행 사유가 된다.",
+          "refs": [
+            "U1382",
+            "U1383",
+            "U2227",
+            "U2228",
+            "U2238",
+            "U2240"
+          ]
+        },
+        {
+          "note": "회전대출은 부동산과 가용 현금 등을 반영한 대출기준액을 분기별 또는 월별로 갱신한다. 약속어음과 지분 등을 담보로 제공하고 Millrose Properties SPE LLC가 보증한다. 위반 시 추가 대출 중단, 조기상환 청구와 보유 현금 사용 요구가 가능하다.",
+          "refs": [
+            "U1376",
+            "U1378",
+            "U1380",
+            "U1381",
+            "U2223",
+            "U2225",
+            "U2226",
+            "U2389",
+            "U2391",
+            "U2393",
+            "U2395"
+          ]
+        },
+        {
+          "note": "2025-08-01 DDTL 변경은 특정 발행 1건에 순현금 100% 의무상환의 부분 예외를 허용했다. 8월과 9월 각각 $500 million을 상환하면서 잔액이 사라지고 담보도 해제됐다.",
+          "refs": [
+            "U1390",
+            "U2234",
+            "U2236",
+            "U2237",
+            "U2242",
+            "U2243",
+            "U2244",
+            "U2245"
+          ]
+        },
+        {
+          "note": "제3자 조달로 부채/자본이 1대 1을 넘으려면 Lennar의 사전 승인이 필요하다. 특정 Lennar 자산과 다른 고객 자산을 한 담보로 묶으려면 사전 서면 동의도 받아야 한다. 거래 시 조건으로 분류한다.",
+          "refs": [
+            "U2267",
+            "U2268",
+            "U2269",
+            "U2270"
+          ]
+        },
+        {
+          "note": "2030년 및 2032년 사채에는 일부 예외를 둔 담보권, 매각 후 리스, 합병과 주요 자산매각 제한이 있다. 지배권 변경 요건을 충족하면 원금의 101%와 미지급 경과이자를 더한 가격으로 매입을 제안한다. 두 사채 모두 준수와 채무불이행 부재를 공시했다.",
+          "refs": [
+            "U1398",
+            "U1407",
+            "U2254",
+            "U2263"
+          ]
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/2017206/000119312525248748/ck0002017206-20250930.htm",
+      "name": "Millrose Properties, Inc.",
+      "period": "2025-09-30"
+    },
+    {
+      "id": "33",
+      "tests": [
+        {
+          "facility": "Credit Agreement (Revolving Credit Facility + Term A Facility)",
+          "borrower": "AECOM",
+          "metric": "Consolidated interest coverage ratio",
+          "direction": "min",
+          "actual": null,
+          "limit": "3.00",
+          "unit": "x",
+          "condition": "분기별 검사. Term B는 명시적 적용 제외.",
+          "refs": [
+            "U13",
+            "U474",
+            "U477",
+            "U478",
+            "U484",
+            "U913",
+            "U914",
+            "U922"
+          ],
+          "note": "2023-12-31 포괄적 준수 공시만 있다. 실적은 못 찾음. 2.00배는 레버리지 실적이다.",
+          "basis": "INTEREST_COVERAGE",
+          "history": false
+        },
+        {
+          "facility": "Credit Agreement (Revolving Credit Facility + Term A Facility)",
+          "borrower": "AECOM",
+          "metric": "Consolidated leverage ratio",
+          "direction": "max",
+          "actual": "2.00",
+          "limit": "4.00",
+          "unit": "x",
+          "condition": "분기별 검사. 허용된 인수와 관련해 조정할 수 있고 Term B는 명시적 적용 제외.",
+          "refs": [
+            "U13",
+            "U474",
+            "U477",
+            "U478",
+            "U484",
+            "U913",
+            "U914",
+            "U922"
+          ],
+          "note": "2023-12-31 준수를 공시했다. 현재 공동 차주는 없으며 별도의 조정 수치는 못 찾음.",
+          "basis": "TOTAL",
+          "history": false
+        }
+      ],
+      "other": [
+        {
+          "note": "일부 자회사가 보증하고 주요 자산을 담보로 제공한다. 담보권, 차입, 투자, 자산처분, 제한 지급, 업종 변경, 합병과 특수관계인 거래를 제한하며 일부 예외가 있다.",
+          "refs": [
+            "U483",
+            "U484",
+            "U921",
+            "U922"
+          ]
+        },
+        {
+          "note": "법령 준수와 법인 존속, 자산과 보험 유지, 장부 관리 의무가 있다. 미지급과 교차부도, 약정 위반, 지배권 변경 등에 통지·치유 기간과 예외가 적용될 수 있다.",
+          "refs": [
+            "U485",
+            "U923"
+          ]
+        },
+        {
+          "note": "탄소 배출과 여성 직원 비중은 가산금리와 수수료 조정 조건이다. 별도 2027년 사채는 통상적 제한 약정과 지급·교환·통지·파산 관련 채무불이행 사유가 있고 회사가 준수를 공시했다.",
+          "refs": [
+            "U482",
+            "U493",
+            "U494",
+            "U918",
+            "U929",
+            "U930"
+          ]
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/868857/000110465924011234/acm-20231231x10q.htm",
+      "name": "AECOM",
+      "period": "2023-12-31"
+    },
+    {
+      "id": "34",
+      "tests": [
+        {
+          "facility": "2021 Credit Facility – Revolving Credit Facility",
+          "borrower": "Viad Corp + Brewster Inc. (공동 차주, Viad 기준)",
+          "metric": "Total net leverage ratio",
+          "direction": "max",
+          "actual": "2.69",
+          "limit": "4.00",
+          "unit": "x",
+          "condition": "제1차와 제2차 변경을 적용한 2024-03-31 기준. Term Loan B는 재무약정이 없다.",
+          "refs": [
+            "U13",
+            "U1712",
+            "U1713",
+            "U1717",
+            "U1722",
+            "U1728",
+            "U1730",
+            "U3269",
+            "U3270",
+            "U1724",
+            "U3482"
+          ],
+          "note": "회전대출 준수 공시. 제3차 변경으로 Brewster가 공동 차주에 추가됐다.",
+          "basis": "NET",
+          "history": false
+        },
+        {
+          "facility": "2021 Credit Facility – Revolving Credit Facility",
+          "borrower": "Viad Corp + Brewster Inc. (공동 차주, Viad 기준)",
+          "metric": "Interest coverage ratio",
+          "direction": "min",
+          "actual": "3.30",
+          "limit": "2.00",
+          "unit": "x",
+          "condition": "2023-03-28 제2차 변경 적용. Term Loan B는 재무약정이 없다.",
+          "refs": [
+            "U13",
+            "U1712",
+            "U1713",
+            "U1717",
+            "U1722",
+            "U1728",
+            "U1730",
+            "U3269",
+            "U3270",
+            "U1726",
+            "U3482"
+          ],
+          "note": "2024-03-31 준수 공시. 제4차 변경은 2024-04-26 Term Loan B의 금리 조건 등을 바꿨다.",
+          "basis": "INTEREST_COVERAGE",
+          "history": false
+        },
+        {
+          "facility": "Jasper Revolving Credit Facility",
+          "borrower": "Pursuit",
+          "metric": "Pre-compensation fixed-charge coverage ratio",
+          "direction": "min",
+          "actual": "4.02",
+          "limit": "1.30",
+          "unit": "x",
+          "condition": "2024-03-31 Jasper 회전대출의 보상 전 고정비 보상비율. Jasper Term Loan에 대한 적용은 확인되지 않는다.",
+          "refs": [
+            "U1732",
+            "U1733",
+            "U1735",
+            "U1737",
+            "U1738",
+            "U1740"
+          ],
+          "note": "Pursuit가 두 비율 모두 4.02배로 준수했다고 밝혔다. 동일 실적을 이유로 병합하지 않는다.",
+          "basis": "FIXED_PRE",
+          "history": false
+        },
+        {
+          "facility": "Jasper Revolving Credit Facility",
+          "borrower": "Pursuit",
+          "metric": "Post-compensation fixed-charge coverage ratio",
+          "direction": "min",
+          "actual": "4.02",
+          "limit": "1.10",
+          "unit": "x",
+          "condition": "2024-03-31 Jasper 회전대출의 보상 후 고정비 보상비율. Jasper Term Loan에 대한 적용은 확인되지 않는다.",
+          "refs": [
+            "U1732",
+            "U1733",
+            "U1735",
+            "U1737",
+            "U1738",
+            "U1740"
+          ],
+          "note": "Pursuit가 두 비율 모두 4.02배로 준수했다고 밝혔다. 동일 실적을 이유로 병합하지 않는다.",
+          "basis": "FIXED_POST",
+          "history": false
+        }
+      ],
+      "other": [
+        {
+          "note": "FlyOver Iceland ehf.의 별도 대출은 2024-02-27 재무약정 변경만 명시했다. 검사 항목·방향·실적·한도는 못 찾음. 레버리지 4.00배 미만은 EURIBOR 가산금리를 5.5%에서 4.9%로 낮추는 조건이다.",
+          "refs": [
+            "U1744",
+            "U1746"
+          ]
+        },
+        {
+          "note": "2021년 계약의 Term Loan B는 분기별 원금 상환 의무가 있다. 회전대출 가산금리와 미인출 수수료는 총순레버리지에 연동된다. Jasper 회전대출은 자본적 개선 지출에 사용한다.",
+          "refs": [
+            "U1717",
+            "U1720",
+            "U1721",
+            "U1742",
+            "U1712"
+          ]
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/884219/000095017024052502/vvi-20240331.htm",
+      "name": "VIAD CORP",
+      "period": "2024-03-31"
+    },
+    {
+      "id": "35",
+      "tests": [
+        {
+          "facility": "2025 Mortgage Loan (KeyBank)",
+          "borrower": "Boulder Road LLC + Westside Boulder, LLC (비율 의무는 Boulder Road)",
+          "metric": "Net Operating Income to Debt Service Coverage Ratio",
+          "direction": "min",
+          "actual": null,
+          "limit": "1.25",
+          "unit": "x",
+          "condition": "2026-12-31부터 준수 의무가 있다. 2026-03-31에는 검사 대상이 아니다.",
+          "refs": [
+            "U663",
+            "U664",
+            "U665",
+            "U667",
+            "U1164",
+            "U1165"
+          ],
+          "note": "실적은 못 찾음. Gaia는 전액 보증인이고 공동 차주 중 Boulder Road에만 비율 의무가 명시됐다.",
+          "basis": "DEBT_SERVICE",
+          "history": false
+        },
+        {
+          "facility": "Credit and Security Agreement (KeyBank revolver, Second Amendment)",
+          "borrower": "Gaia, Inc.",
+          "metric": "Fixed Charge Coverage Ratio",
+          "direction": "min",
+          "actual": null,
+          "limit": "1.20",
+          "unit": "x",
+          "condition": "2025-07-25 제2차 변경. 2026-03-31 현재 회전대출 잔액 없음.",
+          "refs": [
+            "U11",
+            "U684",
+            "U685",
+            "U688",
+            "U1166",
+            "U1167"
+          ],
+          "note": "2026-03-31과 2025-12-31 준수를 공시했다. 실제 비율은 못 찾음. 부동산 대출의 검사 유예를 적용하지 않는다.",
+          "basis": "FIXED_CHARGE",
+          "history": false
+        },
+        {
+          "facility": "Credit and Security Agreement (KeyBank revolver, Second Amendment)",
+          "borrower": "Gaia, Inc.",
+          "metric": "Leverage Ratio",
+          "direction": "max",
+          "actual": null,
+          "limit": "2.00",
+          "unit": "x",
+          "condition": "2025-07-25 제2차 변경. 각 산정 기간 적용.",
+          "refs": [
+            "U11",
+            "U684",
+            "U685",
+            "U688",
+            "U1166",
+            "U1167"
+          ],
+          "note": "2026-03-31과 2025-12-31 준수를 공시했다. 실제 비율은 못 찾음. 회전대출 잔액이 없어도 비율을 0으로 보지 않는다.",
+          "basis": "TOTAL",
+          "history": false
+        }
+      ],
+      "other": [
+        {
+          "note": "2025년 담보대출은 종전 대출을 대환했다. 공동 차주가 월별 상환액을 절반씩 부담하며 담보권과 차입, 투자, 주요 변경을 제한한다.",
+          "refs": [
+            "U663",
+            "U664",
+            "U665",
+            "U1164",
+            "U1165"
+          ]
+        },
+        {
+          "note": "Gaia 회전대출은 지식재산권 등 사업 자산에 선순위 담보를 설정하고 담보권과 차입, 투자, 배당, 특수관계인 거래, 주요 변경을 제한한다. 계약상 예외가 있다.",
+          "refs": [
+            "U684",
+            "U686",
+            "U688"
+          ]
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1089872/000119312526203986/gaia-20260331.htm",
+      "name": "GAIA, INC",
+      "period": "2026-03-31"
+    },
+    {
+      "id": "36",
+      "tests": [
+        {
+          "facility": "Second Amended and Restated Revolving Credit Facility",
+          "borrower": "Emerald X, Inc.",
+          "metric": "Total First Lien Net Leverage Ratio",
+          "direction": "max",
+          "actual": null,
+          "limit": "5.50",
+          "unit": "x",
+          "condition": "회전대출·스윙라인·신용장 잔액 합계에서 미결제 신용장 최대 $10.0 million과 담보부 신용장을 차감한 금액이 약정 총액의 35%를 초과할 때만 분기별로 검사한다. 2026-03-31은 검사할 필요가 없다고 명시했다.",
+          "refs": [
+            "U977",
+            "U992",
+            "U1000",
+            "U1980"
+          ],
+          "note": "[해석] 5.50배 준수 문구를 레버리지 상한으로 분류했다. 원문에 명시적 부등호는 없다. 실적은 못 찾음. 포괄적 준수 공시가 있어도 해당 비율을 검사한 것으로 보지 않는다.",
+          "basis": "FIRST_LIEN_NET",
+          "history": false
+        }
+      ],
+      "other": [
+        {
+          "note": "회전 한도 $110.0 million, 차입 잔액 없음, 대기성 신용장 $0.5 million. 별도 기간대출 $511.1 million은 발동 기준 합계에 넣지 않는다.",
+          "refs": [
+            "U977",
+            "U992",
+            "U1000",
+            "U1980"
+          ]
+        },
+        {
+          "note": "2.50배와 2.75배는 회전대출 금리 가산, 3.00배와 3.50배는 미사용 수수료 조정 기준이다. 기간대출은 정기상환과 자산매각 등 대금, 일부 부채 발행 순대금, 초과현금흐름에 대한 의무 조기상환 및 예외가 있다.",
+          "refs": [
+            "U991",
+            "U992",
+            "U994",
+            "U996"
+          ]
+        },
+        {
+          "note": "직접 모회사와 일정 국내 자회사가 보증하고 자산에 선순위 담보를 설정한다. 부채와 담보권, 조직 변경, 자산매각, 배당, 투자, 후순위채 지급, 회계기간 및 업종 변경 등을 제한한다. 교차부도와 약정 위반 및 지배권 변경 등은 예외가 적용될 수 있는 채무불이행 사유다.",
+          "refs": [
+            "U998",
+            "U999",
+            "U1001"
+          ]
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1579214/000119312526215663/eex-20260331.htm",
+      "name": "Emerald Holding, Inc.",
+      "period": "2026-03-31"
+    },
+    {
+      "id": "37",
+      "tests": [
+        {
+          "facility": "Credit Agreement (Term Loan, DDTL, Incremental Term Loans, revolving facility)",
+          "borrower": "Inotiv, Inc.",
+          "metric": "First Lien Leverage Ratio",
+          "direction": "max",
+          "actual": null,
+          "limit": null,
+          "unit": "x",
+          "condition": "제8차 변경의 2025-12-31분 면제와 별도로, 2026-03-31 종료분은 분기 말 이후 약정 기간 안에 면제를 받았다. 면제에 따라 준수를 공시했으며 이후 기간의 의무는 그대로다.",
+          "refs": [
+            "U11",
+            "U260",
+            "U261",
+            "U264",
+            "U424",
+            "U426",
+            "U429",
+            "U433",
+            "U475",
+            "U477",
+            "U895",
+            "U896",
+            "U944",
+            "U951",
+            "U991",
+            "U993"
+          ],
+          "note": "제7차 변경으로 현금 차감 범위와 검사 기준이 바뀌었다. 종전 일정의 4.25배, 3.75배, 3.00배를 당기 한도로 확정할 수 없다. 변경 후 한도와 실적은 못 찾음.",
+          "basis": "FIRST_LIEN",
+          "history": false
+        },
+        {
+          "facility": "Credit Agreement (Term Loan, DDTL, Incremental Term Loans, revolving facility)",
+          "borrower": "Inotiv, Inc.",
+          "metric": "Fixed Charge Coverage Ratio",
+          "direction": "min",
+          "actual": null,
+          "limit": null,
+          "unit": "x",
+          "condition": "제8차 변경의 2025-12-31분 면제와 별도로, 2026-03-31 종료분은 분기 말 이후 약정 기간 안에 면제를 받았다. 면제에 따라 준수를 공시했으며 이후 기간의 의무는 그대로다.",
+          "refs": [
+            "U11",
+            "U260",
+            "U261",
+            "U264",
+            "U424",
+            "U426",
+            "U429",
+            "U433",
+            "U475",
+            "U477",
+            "U895",
+            "U896",
+            "U944",
+            "U951",
+            "U991",
+            "U993"
+          ],
+          "note": "제7차 변경으로 정의와 검사 기준이 바뀌었다. 첫해 1.00배와 이후 1.10배는 종전 일정이다. 변경 후 하한과 실적은 못 찾음.",
+          "basis": "FIXED_CHARGE",
+          "history": false
+        },
+        {
+          "facility": "Credit Agreement (Term Loan, DDTL, Incremental Term Loans, revolving facility)",
+          "borrower": "Inotiv, Inc.",
+          "metric": "Minimum weekly liquidity (five-business-day average)",
+          "direction": "min",
+          "actual": null,
+          "limit": "30,000",
+          "unit": "USD thousands",
+          "condition": "제8차 변경으로 2026-03-06부터 매주 마지막 영업일을 포함한 최근 5영업일의 평균을 검사한다. 2026-03-06~05-08 각 검사일은 면제됐다.",
+          "refs": [
+            "U11",
+            "U251",
+            "U260",
+            "U424",
+            "U426",
+            "U429",
+            "U473",
+            "U477",
+            "U480",
+            "U757",
+            "U895",
+            "U944",
+            "U993",
+            "U1077",
+            "U1178"
+          ],
+          "note": "2026-02-08 변경으로 종전 $10,000에서 상향했다. 주간 실적은 못 찾음. 분기 말 현금 약 $15,180과 추가 차입 여력 최대 $2,000을 대입하지 않는다. 5월 8일 이후 면제는 확인되지 않는다.",
+          "basis": "LIQUIDITY",
+          "history": false
+        },
+        {
+          "facility": "Credit Agreement (Term Loan, DDTL, Incremental Term Loans, revolving facility)",
+          "borrower": "Inotiv, Inc.",
+          "metric": "Capital expenditures",
+          "direction": "max",
+          "actual": null,
+          "limit": null,
+          "unit": null,
+          "condition": "2024-09-13 제7차 변경의 종결일에 도입했다. 2025-06-30부터 새 검사 기준이 적용된다고만 기재해 당기 계속 적용 여부와 검사 주기는 확인할 수 없다.",
+          "refs": [
+            "U11",
+            "U251",
+            "U260",
+            "U261",
+            "U264",
+            "U424",
+            "U426",
+            "U429",
+            "U475",
+            "U757",
+            "U896",
+            "U944",
+            "U991"
+          ],
+          "note": "세부 한도와 약정 실적은 못 찾음. 2026-03-31분에 명시된 두 비율의 면제 범위를 자본지출까지 넓히지 않는다.",
+          "basis": "CAPEX",
+          "history": false
+        },
+        {
+          "facility": "Credit Agreement (Term Loan, DDTL, Incremental Term Loans, revolving facility)",
+          "borrower": "Inotiv, Inc.",
+          "metric": "EBITDA",
+          "direction": "min",
+          "actual": null,
+          "limit": null,
+          "unit": null,
+          "condition": "2024-09-13 제7차 변경의 종결일에 도입했다. 2025-06-30부터 새 검사 기준이 적용된다고만 기재해 당기 계속 적용 여부와 검사 주기는 확인할 수 없다.",
+          "refs": [
+            "U11",
+            "U251",
+            "U260",
+            "U261",
+            "U264",
+            "U424",
+            "U426",
+            "U429",
+            "U475",
+            "U757",
+            "U896",
+            "U944",
+            "U991"
+          ],
+          "note": "하한과 약정 실적은 못 찾음. 합의 관련 비용의 EBITDA 가산 허용액 $32,000(천 달러)은 최소 EBITDA 금액과 구분한다.",
+          "basis": "EBITDA",
+          "history": false
+        }
+      ],
+      "other": [
+        {
+          "note": "위험요인 U1128에 연결부채/연결 EBITDA 상한이 별도로 언급된다. 제1순위 레버리지와 같은 검사인지 구별할 자료가 없다. 당기 한도와 실적 및 면제 적용도 따로 확인해야 한다.",
+          "refs": [
+            "U260",
+            "U433",
+            "U475",
+            "U1077",
+            "U1128",
+            "U1130"
+          ]
+        },
+        {
+          "note": "제3차 변경은 회전대출을 인출한 뒤 미국 내 보유 현금 및 현금성자산에 $10,000(천 달러) 상한을 둔다. 인출과 연결된 조건이다. 인출 직후 실적은 못 찾음. 증액 대출을 금지하고 특정 자금 유입 시 의무상환을 요구한다.",
+          "refs": [
+            "U251",
+            "U460",
+            "U757",
+            "U977"
+          ]
+        },
+        {
+          "note": "제3차 변경의 과거 완화 기간에는 회전한도 사용처와 투자, 인수, 자산매각 등을 제한했다. 제6차 변경은 2024-06-30 검사를 면제하고 주간 보고 및 주간 유동성 의무를 도입했다. 2024년 8월 16·23·30일 종료 주는 $7,000, 10월 11·18·25일 종료 주는 $17,500, 그 밖의 주는 $10,000(각 천 달러)이었다.",
+          "refs": [
+            "U251",
+            "U456",
+            "U457",
+            "U458",
+            "U459",
+            "U473",
+            "U971",
+            "U973",
+            "U976",
+            "U989"
+          ]
+        },
+        {
+          "note": "제7차 변경은 기존 약정을 2025-06-30까지 면제하고 그 분기부터 새 검사를 도입했다. 자산매각 등 대금의 재투자 한도는 합계 $5,000(천 달러)이다. 대주가 이사회 무의결권 참관인을 선임한다.",
+          "refs": [
+            "U251",
+            "U475",
+            "U991"
+          ]
+        },
+        {
+          "note": "합의 관련 EBITDA 가산 한도는 제4차 $26,500, 제5차 $28,500, 제7차 $32,000(각 천 달러)으로 변경했다. 제5차는 특정 합의 위반을 치유하거나 면제받지 못한 경우를 채무불이행 사유로 정했다.",
+          "refs": [
+            "U251",
+            "U464",
+            "U467",
+            "U470",
+            "U475",
+            "U991"
+          ]
+        },
+        {
+          "note": "전환사채 이자 약 $2,139(천 달러)가 2026-04-15 만기로 2026-05-11 서명 공시 기준 미납이다. 2026-05-15 유예 만료 전까지 미납이면 사채와 대출 약정상 채무불이행이 된다. 그 이후 결과는 못 찾음.",
+          "refs": [
+            "U251",
+            "U265",
+            "U508",
+            "U509",
+            "U897",
+            "U1148",
+            "U1149",
+            "U1178"
+          ]
+        },
+        {
+          "note": "남은 2026 회계연도에 약정 미준수 전망과 계속기업 존속에 중대한 의문을 공시했다. 분기 후 약 55일, 연도 말 후 약 100일의 시정 기간을 설명했으나 주간 검사나 사채 이자에 일반화할 수 없다. 대출은 2026-11-05 만기다.",
+          "refs": [
+            "U266",
+            "U269",
+            "U272",
+            "U274",
+            "U424",
+            "U898",
+            "U903",
+            "U905"
+          ]
+        },
+        {
+          "note": "대출의 기한이익 상실은 두 사채에 연쇄 영향을 줄 수 있다. 수탁자 또는 전환사채 25%·제2순위 사채 30% 보유자 통지 후 30일 내 미시정 시 사채 가속 청구가 가능하다. 담보, 보증, 자금 접근 제한과 각 사채의 별도 지급·통지 및 예외 조항도 확인 대상이다.",
+          "refs": [
+            "U267",
+            "U434",
+            "U489",
+            "U490",
+            "U493",
+            "U494",
+            "U509",
+            "U512",
+            "U513",
+            "U901",
+            "U1134",
+            "U1136"
+          ]
+        },
+        {
+          "note": "제2순위 사채는 차입과 담보권, 투자, 제한 지급, 자산매각과 특수관계인 거래를 제한한다. 향후 자산과 자회사도 담보 및 보증에 편입한다. 별도 전환사채에는 중대한 변경 시 매입 청구권과 특정 보고의무 위반의 특별이자 선택권이 있다.",
+          "refs": [
+            "U489",
+            "U507",
+            "U509",
+            "U513"
+          ]
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/720154/000162828026033620/notv-20260331.htm",
+      "name": "Inotiv, Inc.",
+      "period": "2026-03-31"
+    },
+    {
+      "id": "38",
+      "tests": [
+        {
+          "facility": "Third Amended and Restated Credit Agreement (Revolving Credit Facility + Term Loans)",
+          "borrower": "Semtech Corporation",
+          "metric": "Consolidated leverage ratio",
+          "direction": "max",
+          "actual": null,
+          "limit": "10.21",
+          "unit": "x",
+          "condition": "최근 4개 분기 실적을 분기 말 검사한다. 2024-04-28은 4월 30일 무렵에 끝나는 분기에 해당한다. 2024-07·10월, 2025-01·04·07·10월, 2026-01월과 04월 이후 상한은 순서대로 9.93·8.42·7.68·6.75·6.28·5.81·5.30·3.75배.",
+          "refs": [
+            "U9",
+            "U15",
+            "U255",
+            "U453",
+            "U459",
+            "U460",
+            "U461",
+            "U467",
+            "U471",
+            "U472",
+            "U837",
+            "U838",
+            "U844",
+            "U850",
+            "U468"
+          ],
+          "note": "준수 공시, 실제 비율은 못 찾음. 마지막 3.75배는 적격 중대 인수 요건 충족 시 인수일 당일 또는 그 이후 종료하는 연속 4개 온전한 회계분기에 4.25배로 높일 수 있다. 완화 종료 시 추가 조정 조항을 확인한다.",
+          "basis": "TOTAL",
+          "history": false
+        },
+        {
+          "facility": "Third Amended and Restated Credit Agreement (Revolving Credit Facility + Term Loans)",
+          "borrower": "Semtech Corporation",
+          "metric": "Consolidated interest expense coverage ratio",
+          "direction": "min",
+          "actual": null,
+          "limit": "1.37",
+          "unit": "x",
+          "condition": "최근 4개 분기 실적을 분기 말 검사한다. 2024-04-28은 4월 30일 무렵에 끝나는 분기에 해당한다. 2024-07·10월, 2025-01·04·07·10월, 2026-01월과 04월 이후 하한은 순서대로 1.41·1.73·1.90·2.14·2.37·2.68·3.01·3.50배.",
+          "refs": [
+            "U9",
+            "U15",
+            "U255",
+            "U453",
+            "U459",
+            "U460",
+            "U461",
+            "U467",
+            "U471",
+            "U472",
+            "U837",
+            "U838",
+            "U844",
+            "U850",
+            "U469"
+          ],
+          "note": "준수 공시, 실제 비율은 못 찾음. 제3차 변경으로 완화 기간을 2026-04-30까지 연장했다. 종료 시 추가 조정 조항을 확인한다.",
+          "basis": "INTEREST_COVERAGE",
+          "history": false
+        },
+        {
+          "facility": "Third Amended and Restated Credit Agreement (Revolving Credit Facility + Term Loans)",
+          "borrower": "Semtech Corporation",
+          "metric": "Consolidated liquidity",
+          "direction": "min",
+          "actual": null,
+          "limit": "150",
+          "unit": "USD million",
+          "condition": "2025-01-31까지 매월 회계기간 말에 검사하며 2024년 만기 예정인 회전약정분을 제외한다. 완화 기간 종료 시 유동성 약정이 사라진다는 일반 문구도 있다.",
+          "refs": [
+            "U9",
+            "U15",
+            "U255",
+            "U453",
+            "U459",
+            "U460",
+            "U461",
+            "U467",
+            "U471",
+            "U472",
+            "U837",
+            "U838",
+            "U844",
+            "U850",
+            "U454",
+            "U455",
+            "U470",
+            "U835",
+            "U845",
+            "U846"
+          ],
+          "note": "2024-04-28 준수를 공시했다. 현금 $126.8 million과 미인출 가용액 $282.2 million으로 약정상 유동성을 역산하지 않는다. 약정상 실적은 못 찾음. 명시적 2025-01-31 기한을 2026년으로 연장하지 않는다.",
+          "basis": "LIQUIDITY",
+          "history": false
+        }
+      ],
+      "other": [
+        {
+          "note": "2023-10월과 2024-01월 무렵의 상한은 8.17배와 10.27배, 하한은 1.66배와 1.40배다. 당기는 제3차 변경 후 2024-04월 열을 사용한다.",
+          "refs": [
+            "U461",
+            "U467",
+            "U468",
+            "U469"
+          ]
+        },
+        {
+          "note": "일부 예외를 두고 국내 자회사 보증과 담보를 설정한다. 차입, 담보권, 기업 변경, 투자, 자사주 매입, 배당과 특수관계인 거래 등을 제한한다. 제2차 변경은 재무고문 선임, 초과현금흐름 상환과 회전대출 인출 시 과다 현금 보유 제한도 요구한다.",
+          "refs": [
+            "U460",
+            "U463",
+            "U467"
+          ]
+        },
+        {
+          "note": "2027년·2028년 사채의 차환·연장 요건 미충족, 미연장 사채 및 특정 대체채무 원금 합계 $50 million 초과와 최소 유동성 조건 미충족이 겹치면 대출 만기가 해당 사채 만기 91일 전으로 앞당겨진다. 월말 유동성 하한을 이 조건에 자동 대입하지 않는다.",
+          "refs": [
+            "U454",
+            "U460",
+            "U470",
+            "U845"
+          ]
+        },
+        {
+          "note": "미인출 여력은 순레버리지 제한과 진술의 정확성, 채무불이행 부재 등이 전제다. 기간대출은 제3차 변경에 따른 $250 million 선상환 후 잔여 분할상환 일정이 사라졌다.",
+          "refs": [
+            "U455",
+            "U464",
+            "U466",
+            "U835",
+            "U846"
+          ]
+        },
+        {
+          "note": "경영진은 향후 준수를 예상하나 수요가 회복되지 않으면 특히 레버리지 위반 위험이 있다. 위반 시 조기상환과 담보권 실행, 신용장 현금담보 요구 등이 가능하다.",
+          "refs": [
+            "U254",
+            "U255",
+            "U256",
+            "U473",
+            "U838",
+            "U850"
+          ]
+        },
+        {
+          "note": "2027년·2028년 사채에는 각각 중대한 변경 시 원금 100%와 미지급 경과이자를 받고 매입을 청구할 권리가 있다. 일부 조기상환 후 남겨야 하는 $75.0 million은 거래 시 조건이다.",
+          "refs": [
+            "U482",
+            "U483",
+            "U499",
+            "U500"
+          ]
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/88941/000008894124000065/smtc-20240428.htm",
+      "name": "SEMTECH CORP",
+      "period": "2024-04-28"
+    }
+  ],
+  "version": "640ebaacc7d8177a780f1420bbce70fdcb138a0d2953827648613e949e2f2a8b",
+  "public_cases_sha256": "1d77e3f0db836bdf4531c0e0bda681e2cf5812e6da02174d42a1d3c9edc2bcef"
+}

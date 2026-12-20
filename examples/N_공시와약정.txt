@@ -1,0 +1,13 @@
+SEC EDGAR | NOV Inc. | 2026-09-30
+
+[N1] 제6.8조
+Section 6.8 Maximum Total Capitalization Ratio. The Borrower will not permit its Total Capitalization Ratio to be greater than 0.60 to 1.00 at the end of each fiscal quarter.
+https://www.sec.gov/Archives/edgar/data/1021860/000119312524217980/d861898dex101.htm
+
+[N2] 유동성 문단
+The credit facility contains a financial covenant establishing a maximum debt-to-capitalization ratio of 60%. As of September 30, 2026, the Company was in compliance with a debt-to-capitalization ratio of 23.7% and had no outstanding borrowings or letters of credit issued under the facility, resulting in $1.5 billion of available funds.
+https://www.sec.gov/Archives/edgar/data/1021860/000119312526435747/nov-20260930.htm
+
+[N3] 제5.6조 (a)
+(ii) the Form 10-Q filed with the SEC for such fiscal quarter end, and (iii) a Compliance Certificate duly executed by a Responsible Officer;
+https://www.sec.gov/Archives/edgar/data/1021860/000119312524217980/d861898dex101.htm

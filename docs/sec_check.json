@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-16",
+  "source": "SEC EDGAR · 공개 페이지에서 18문단 재수집 및 프로젝트 보관본과 대조",
+  "method": "NFKC → 영문 소문자 → 공백, 인용부호 및 웹 표 구분선 제거 → 같은 URL의 문단 포함 확인. 파일 전체의 동일성을 뜻하지 않습니다.",
+  "results": [
+    {
+      "id": "H1",
+      "url": "https://www.sec.gov/Archives/edgar/data/910406/000095017025065632/hain-20250331.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "10-Q p.40"
+    },
+    {
+      "id": "H2",
+      "url": "https://www.sec.gov/Archives/edgar/data/910406/000095017025065632/hain-20250331.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "10-Q · Second Amendment"
+    },
+    {
+      "id": "H3",
+      "url": "https://www.sec.gov/Archives/edgar/data/910406/000095017025065632/hain-20250331.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "10-Q · Third Amendment"
+    },
+    {
+      "id": "H4",
+      "url": "https://www.sec.gov/Archives/edgar/data/910406/000119312522309599/d423508dex101.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "Article VII"
+    },
+    {
+      "id": "H5",
+      "url": "https://www.sec.gov/Archives/edgar/data/910406/000091040623000114/exh101-secondamendmentto4t.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "§ 7.11(b)"
+    },
+    {
+      "id": "H6",
+      "url": "https://www.sec.gov/Archives/edgar/data/910406/000119312522309599/d423508dex101.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "Defined terms"
+    },
+    {
+      "id": "H7",
+      "url": "https://www.sec.gov/Archives/edgar/data/910406/000119312522309599/d423508dex101.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "(a)(xiii)"
+    },
+    {
+      "id": "H8",
+      "url": "https://www.sec.gov/Archives/edgar/data/910406/000119312522309599/d423508dex101.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "(a)(xiii)"
+    },
+    {
+      "id": "H9",
+      "url": "https://www.sec.gov/Archives/edgar/data/910406/000095017024100992/hain-20240630.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "10-K p.32"
+    },
+    {
+      "id": "H10",
+      "url": "https://www.sec.gov/Archives/edgar/data/910406/000095017024123246/hain-20240930.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "10-Q p.34"
+    },
+    {
+      "id": "H11",
+      "url": "https://www.sec.gov/Archives/edgar/data/910406/000095017025017025/hain-20241231.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "10-Q p.40"
+    },
+    {
+      "id": "N1",
+      "url": "https://www.sec.gov/Archives/edgar/data/1021860/000119312524217980/d861898dex101.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "제6.8조"
+    },
+    {
+      "id": "N2",
+      "url": "https://www.sec.gov/Archives/edgar/data/1021860/000119312526435747/nov-20260930.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "유동성 문단"
+    },
+    {
+      "id": "N3",
+      "url": "https://www.sec.gov/Archives/edgar/data/1021860/000119312524217980/d861898dex101.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "제5.6조 (a)"
+    },
+    {
+      "id": "B1",
+      "url": "https://www.sec.gov/Archives/edgar/data/906553/000119312526017988/d95524dex101.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "약정 제10.08조 (a)"
+    },
+    {
+      "id": "B2",
+      "url": "https://www.sec.gov/Archives/edgar/data/906553/000119312526017988/d95524dex101.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "EBITDA 가산 항목 (v)"
+    },
+    {
+      "id": "B3",
+      "url": "https://www.sec.gov/Archives/edgar/data/906553/000119312526017988/d95524dex101.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "개장 전 비용 정의"
+    },
+    {
+      "id": "B4",
+      "url": "https://www.sec.gov/Archives/edgar/data/906553/000143774926014192/bgc20260331_10q.htm",
+      "date": "2026-12-16",
+      "status": "space+quotes",
+      "locator": "분기보고서 · 개장 전 비용"
+    }
+  ]
+}

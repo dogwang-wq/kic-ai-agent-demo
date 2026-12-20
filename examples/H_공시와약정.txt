@@ -1,0 +1,45 @@
+SEC EDGAR | Hain Celestial | 2025-03-31
+
+[H1] 10-Q p.40
+As of March 31, 2025, the Company’s consolidated secured leverage ratio, consolidated leverage ratio and consolidated interest coverage ratio were 4.23:1.00, 4.23:1.00 and 3.22:1.00, respectively, and the Company was in compliance with all associated covenants.
+https://www.sec.gov/Archives/edgar/data/910406/000095017025065632/hain-20250331.htm
+
+[H2] 10-Q · Second Amendment
+Pursuant to the Second Amendment, the Company’s maximum consolidated secured leverage ratio was amended to be 5.00:1.00 until September 30, 2023, 5.25:1.00 until December 31, 2023, 5.00:1.00 until December 31, 2024, and 4.25:1.00 thereafter.
+https://www.sec.gov/Archives/edgar/data/910406/000095017025065632/hain-20250331.htm
+
+[H3] 10-Q · Third Amendment
+Pursuant to the Third Amendment, the Company’s maximum consolidated secured leverage ratio was amended to be 4.75:1.00 for the quarter ending June 30, 2025 through (and including) the quarter ending March 31, 2026, 4.50:1.00 for the quarter ending June 30, 2026, and 4.25:1.00 for the quarter ending September 30, 2026 and thereafter.
+https://www.sec.gov/Archives/edgar/data/910406/000095017025065632/hain-20250331.htm
+
+[H4] Article VII
+the Company shall not, nor shall it permit any Subsidiary to, directly or indirectly:
+https://www.sec.gov/Archives/edgar/data/910406/000119312522309599/d423508dex101.htm
+
+[H5] § 7.11(b)
+Permit the Consolidated Secured Leverage Ratio as of the end of any fiscal quarter of the Company ending on or after the Closing Date to be greater than 4.25:1.00; provided, after the consummation of a Specified Acceptable Acquisition, the Company may elect to increase the maximum Consolidated Secured Leverage Ratio to (i) 5.00:1.00 for the first four fiscal quarters occurring after the date of such Acceptable Acquisition (“Initial Leverage Ratio Increase”) and (ii) 4.50:1.00 for the first two fiscal quarters occurring after the end of the Initial Leverage Ratio Increase; provided further that, notwithstanding any of the foregoing to the contrary, during the Relief Period, the Company shall not permit the Consolidated Secured Leverage Ratio as of the end of any fiscal quarter of the Company occurring during the Relief Period to be greater than the ratio set forth below opposite such period (for the avoidance of doubt, (A) the last fiscal period for which the Company shall have the benefit of this further proviso shall be the earlier of (I) the fiscal quarter ending immediately prior to the Relief Period Termination Date and (II) the fiscal quarter ending December 31, 2024
+https://www.sec.gov/Archives/edgar/data/910406/000091040623000114/exh101-secondamendmentto4t.htm
+
+[H6] Defined terms
+“Consolidated Secured Leverage Ratio” means, as of any date of determination, the ratio of (a) Consolidated Total Net Debt as of such date that is secured by a Lien on assets of the Company and its Subsidiaries to (b) Consolidated EBITDA for the period of the four fiscal quarters most recently ended.
+https://www.sec.gov/Archives/edgar/data/910406/000119312522309599/d423508dex101.htm
+
+[H7] (a)(xiii)
+(xiii) any restructuring charges, integration and offices and facilities opening costs, project start-up costs,
+https://www.sec.gov/Archives/edgar/data/910406/000119312522309599/d423508dex101.htm
+
+[H8] (a)(xiii)
+provided that the aggregate amount of add-backs made pursuant to this clause (a)(xiii) for any period shall not in the aggregate exceed an amount equal to 20% of Consolidated EBITDA for such period (calculated prior to giving effect to this clause (a)(xiii) in any such period)
+https://www.sec.gov/Archives/edgar/data/910406/000119312522309599/d423508dex101.htm
+
+[H9] 10-K p.32
+As of June 30, 2024, the Company’s consolidated secured leverage ratio, consolidated leverage ratio and consolidated interest coverage ratio were 3.74:1.00, 3.74:1.00 and 3.43:1.00, respectively,
+https://www.sec.gov/Archives/edgar/data/910406/000095017024100992/hain-20240630.htm
+
+[H10] 10-Q p.34
+As of September 30, 2024, the Company’s consolidated secured leverage ratio, consolidated leverage ratio and consolidated interest coverage ratio were 3.87:1.00, 3.87:1.00 and 3.26:1.00, respectively,
+https://www.sec.gov/Archives/edgar/data/910406/000095017024123246/hain-20240930.htm
+
+[H11] 10-Q p.40
+As of December 31, 2024, the Company’s consolidated secured leverage ratio, consolidated leverage ratio and consolidated interest coverage ratio were 4.06:1.00, 4.06:1.00 and 3.25:1.00, respectively,
+https://www.sec.gov/Archives/edgar/data/910406/000095017025017025/hain-20241231.htm

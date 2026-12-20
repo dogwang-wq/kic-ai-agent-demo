@@ -1,0 +1,2 @@
+# GPT-6 Codex · 공개 직무 시험 평가표 무결성 대조
+PUBLIC_EVALUATION_HASH='b7048f36effa0e8b8513d94f2e6a245deb32014db3a93c06bd8d285b90a49e20'

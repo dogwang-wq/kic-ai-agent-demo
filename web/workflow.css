@@ -1,0 +1,196 @@
+/* GPT-6 Codex · 운용역 검토함과 문서 수신 */
+#astra .ax-operator .ax-lock{gap:5px;margin-left:auto;font-weight:550;font-size:13px;padding:7px 10px;border-radius:8px;color:#3b557a;background:#fff;border:1px solid #d8e2f0}
+#astra .ax-operator .ax-lock:hover{color:#214ee2;border-color:#9baff0}
+#astra .ax-operator .ax-lock:focus-visible{outline:3px solid #709bff}
+#workshop .kd-toggle{display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin-top:16px;line-height:1.5;font-size:15px;color:#163361}
+#workshop .kd-toggle input{margin:3px 0 0;width:17px;height:17px;flex:none;accent-color:#214ee2}
+#workshop .kd-toggle small{display:block;color:#506884;font-size:13px}
+#workshop .kd-unavailable{margin:15px 0 0;color:#5b6f89;font-size:13px}
+#workshop .kd-status{display:flex;gap:10px;align-items:center;flex:none;color:#134f47;background:#f1fbf9;padding:10px 3.6%;font-size:14px;border-bottom:1px solid #ddede9}
+#workshop .kd-status>i{width:8px;height:8px;background:currentColor;border-radius:50%;flex:none}
+#workshop .kd-status.busy{color:#204ac2;background:#edf4ff}
+#workshop .kd-status.busy i{box-shadow:0 0 0 4px #c6dcff;animation:kd-rise 1.7s ease-in-out infinite}
+#workshop .kd-status.off{background:#f5f7fb;color:#465b73}
+#workshop .kd-status.hold{color:#905015;background:#fff5e5}
+#workshop .kd-status b{white-space:nowrap}
+#workshop .kd-status span{line-height:1.45;word-break:keep-all;text-wrap:pretty}
+#workshop .kd-status .wb{margin-left:auto;flex:none}
+#workshop .kd-results{margin:0 0 26px}
+#workshop .kd-results>.w-over{margin:7px 0 16px}
+#workshop .kd-opinion{padding:14px 0 4px;border-top:1px solid #e2eaf4;margin:13px 0 0}
+#workshop .kd-opinion h4{margin:0}
+#workshop .kd-opinion b{display:block;margin:10px 0;color:#16376c}
+#workshop .kd-picks{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:8px;font-size:14px;color:#547092}
+#workshop .kd-opinion .w-copy-exact{word-break:keep-all;font-size:14px}
+#astra .kd-progress{display:flex;align-items:center;gap:3%;padding:22px 3%;background:#f4f8ff;border-radius:12px;margin:13px 0}
+#astra .kd-progress>div{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:16px;font-weight:620}
+#astra .kd-progress .kd-bridge{flex:1;color:#214ee2;font-size:14px}
+#astra .kd-bridge:before,#astra .kd-bridge:after{content:'';height:2px;flex:1;min-width:8px;background:linear-gradient(90deg,#d7e4ff,#4e85ed,#d7e4ff);background-size:250% 100%;animation:kd-run 2.1s linear infinite}
+#astra .kd-bridge:after{animation-direction:reverse}
+#astra .kd-tell{font-size:15px;color:#4a5f7e;line-height:1.55;margin:15px 0 6px}
+#astra .kd-link{color:#214ee2;font-weight:630}
+@keyframes kd-rise{50%{opacity:.38}}
+@keyframes kd-run{to{background-position:250% 0}}
+@media(max-width:760px){
+ #workshop .kd-status{gap:6px 9px;flex-wrap:wrap;padding:7px 16px;font-size:13px}
+ #workshop .kd-status span{flex-basis:100%;order:3}
+ #workshop .kd-status .wb{min-height:24px;padding:0}
+ #astra .kd-progress>div{flex-direction:column;gap:7px;font-size:13px}
+ #astra .kd-progress .kd-bridge{flex-direction:row;font-size:12px;gap:5px}
+ #astra .kd-tell{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#workshop .kd-status.busy i,#astra .kd-bridge:before,#astra .kd-bridge:after{animation:none}}
+/* 폴더 선택과 안건별 보완 이력 */
+#astra .kw-connect{height:44px;border:1px solid #bdd0ef;border-radius:10px;background:#fff;box-shadow:0 2px 4px #25376404;gap:9px;color:#244ba7;margin-bottom:10px;font-weight:630}
+#astra .kw-connect:hover{background:#e7efff;border-color:#80a6f0}
+#astra .kw-connect[data-active=yes]{color:#0e6b5d;border-color:#95cec6;background:#f3fffc}
+#astra .kw-connect[data-active=yes] i{background:#12a38f;border-radius:50%;width:7px;height:7px}
+#astra .kw-change{display:flex;align-items:center;gap:12px;justify-content:space-between;background:#edf5ff;color:#194c9a;border:1px solid #cfe2fe;border-radius:12px;margin:0 0 15px;padding:12px 18px;line-height:1.45;font-size:14px}
+#astra .kw-change.kw-warn{color:#844002;background:#fff8e7;border-color:#f8de9e}
+#astra .kw-delta{display:flex;align-items:baseline;gap:12px;min-width:0}
+#astra .kw-delta b{font-weight:690;flex:none}
+#astra .kw-delta span{min-width:0;overflow-wrap:anywhere}
+#astra .kw-route{font-size:14px;flex:none;font-weight:630;min-height:27px}
+#astra .kw-route:hover{text-decoration:underline}
+#workshop .kw-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:20px 0 10px}
+#workshop .wb.kw-card{display:grid;grid-template-columns:1fr auto;place-items:start;align-content:start;gap:17px 6px;border-radius:15px;min-width:0;min-height:143px;text-align:left;white-space:normal;padding:21px 18px;background:#f7faff;border:1px solid #c6d9f4;color:#112949}
+#workshop .wb.kw-card>svg:last-child{justify-self:end;align-self:center;color:#3156ad}
+#workshop .wb.kw-card>div{grid-row:2;grid-column:1/-1;display:flex;flex-direction:column;gap:6px;white-space:normal;line-height:1.45}
+#workshop .wb.kw-card b{font-size:18px;letter-spacing:-.035em}
+#workshop .wb.kw-card small{font-size:14px;font-weight:470;color:#4c627d}
+#workshop .wb.kw-card:hover{background:#eff6ff;border-color:#2357de}
+#workshop .kw-rules,#workshop .kw-section{border-top:1px solid #dfe8f2;padding-top:16px;margin:18px 0}
+#workshop .kw-rules p,#workshop .kw-section p{margin:7px 0;font-size:15px;color:#4c6280}
+#workshop .kw-section.kw-applied{padding:15px 19px;background:#ebfaf5;color:#00574a;border:0;border-radius:12px}
+#workshop .kw-src{padding:10px 0;overflow-wrap:anywhere}
+#workshop .kw-src code{color:#34526f;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#workshop .kw-format{background:#f2f6ff;color:#173a86;border:1px solid #c8dbff;border-radius:10px;font:570 14px/1.75 astraPre,pre,sans-serif;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#workshop .kw-live{border-radius:16px;border:1px solid #dfebfa;background:linear-gradient(130deg,#f9fbff,#eff6ff);padding:20px;margin-bottom:14px;overflow-wrap:anywhere}
+#workshop .kw-live h3{margin-top:15px;font-size:23px}
+#workshop .kw-live .w-actions{margin-top:12px}
+#workshop .kw-event,#workshop .kw-file{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid #e7edf7;overflow-wrap:anywhere}
+#workshop .kw-event>div{min-width:0;flex:1}
+#workshop .kw-event b{font-size:15px;display:block;margin-top:6px}
+#workshop .kw-event p{margin:2px 0 0;font-size:14px;color:#425b79}
+#workshop .kw-event .wb,#workshop .kw-file small{flex:none}
+#workshop .kw-file{padding:6px 0;font-size:14px}
+#workshop .kw-counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:14px 0}
+#workshop .kw-counters>div{background:#f3f7fc;padding:12px 14px;border-radius:10px;display:grid;color:#455a7b;font-size:14px}
+#workshop .kw-counters b{font-size:24px;color:#112b57}
+#workshop .kw-counters>div:last-child b{color:#a34b12}
+@media(min-width:901px){
+ #astra .ax-cases{margin-top:clamp(16px,2.6vh,26px)}
+ #astra .ax-tools{padding-block:10px;margin-top:12px}
+ #astra .ax-side .ax-link{height:clamp(35px,4.55vh,46px)}
+ #astra .ax-side .ax-case{padding-block:clamp(9px,1.38vh,17px)}
+}
+@media(max-width:760px){
+ #astra .kw-change{display:block;padding:10px 14px;font-size:13px;margin:0 0 12px}
+ #astra .kw-delta{display:block}
+ #astra .kw-delta b{display:block;margin-bottom:3px}
+ #astra .kw-connect{min-height:39px}
+ #astra .kw-route{font-size:13px;margin-top:3px}
+ #workshop .kw-choices{grid-template-columns:1fr}
+ #workshop .wb.kw-card{grid-template-columns:auto 1fr auto;align-items:center;align-content:center;gap:13px;padding:16px;min-height:81px}
+ #workshop .wb.kw-card>div{grid-area:auto;gap:3px}
+ #workshop .kw-counters>div{padding:8px 5px;text-align:center;font-size:12px}
+ #workshop .kw-live{padding:13px}
+ #workshop .kw-file{flex-wrap:wrap;gap:6px}
+}
+@media(max-width:350px){#workshop .kw-counters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 작은 노트북에서도 로그인한 역할과 잠금은 검토함에서 바로 보인다. */
+#astra .ax-side .ax-operator{position:sticky;bottom:0;z-index:1;background:#f6f8fc;height:54px;gap:7px;padding-inline:8px;white-space:nowrap}
+#astra .ax-side .ax-operator .ax-lock{min-height:34px;flex:none}
+#workshop .kw-recipient{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;padding:12px 0 15px;font-weight:600}
+#workshop .kw-recipient select{max-width:100%;width:auto;border:1px solid #cbdaee;background-color:#f5f8ff;font-size:14px;border-radius:9px;padding:8px 27px 8px 10px;color:#153b9c;min-height:40px}
+#workshop .kw-recipient span{font-size:13px;font-weight:470;color:#546884}
+#workshop .kw-examples{display:flex;align-items:flex-start;flex-direction:column;gap:4px;margin-top:6px}
+#workshop .kw-examples .wb{margin:0;min-height:31px}
+#workshop .kw-invite{color:#1543a2;background:#edf5ff;border-radius:12px;display:grid;gap:4px;margin-top:22px;padding:16px 19px;font-size:15px;line-height:1.5}
+#workshop .kw-invite p{color:#395574;font-size:14px;margin:0}
+@media(min-width:901px){
+ #astra .ax-side .ax-sidehead{height:clamp(62px,8.8vh,98px)}
+ #astra .ax-side .ax-cases{display:flex;flex-direction:column;min-height:140px;flex:1 1 auto;margin-top:clamp(13px,2.1vh,21px)}
+ #astra .ax-side #astraList{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c0cce0 transparent}
+ #astra .ax-side .ax-tools{margin-top:clamp(6px,1.1vh,13px);padding-block:7px}
+ #astra .ax-case .ax-todo{margin:3px 0 6px}
+}
+@media(min-width:901px) and (max-height:830px){
+ #astra .ax-side .ax-case{padding-block:8px}
+ #astra .ax-side .ax-link{height:35px}
+ #astra .ax-side .ax-operator{height:48px}
+ #astra .ax-side .kw-connect,#astra .ax-side .ax-new{min-height:39px}
+ #astra .ax-side .ax-todo{margin:3px 0}
+}
+@media(min-width:901px) and (min-height:740px){
+ #astra .ax-main:has(.kw-change) .ax-top{min-height:10vh;padding:15px 0}
+ #astra .ax-main:has(.kw-change) .ax-hero{min-height:32vh;padding-block:clamp(20px,2.7vh,30px)}
+ #astra .ax-main:has(.kw-change) .ax-discussion{padding:clamp(19px,2.5vh,30px) 0}
+ #astra .ax-main:has(.kw-change) .ax-said{min-height:clamp(54px,7.4vh,83px);padding:8px 0}
+}
+#astra .ax-operator>div{font-size:14px;line-height:1.3;font-weight:610}
+#astra .ax-operator>div small{display:block;font-size:11px;color:#577090;letter-spacing:.04em;font-weight:550;margin-top:1px}
+#astra .kw-frozen,#astra .kw-frozen>div{display:flex;gap:15px;align-items:center}
+#astra .kw-frozen{margin-top:12px;justify-content:space-between;border-bottom:1px solid #dce4f1;padding:18px 0 28px}
+#astra .kw-frozen p{font-size:15px;color:#536582;margin:4px 0}
+#astra .kw-frozen .kw-route{font-weight:600;color:#1743b4;flex:none}
+#astra .kw-frozen svg.ax-orbit{flex:none}
+@media(max-width:760px){#astra .kw-frozen{display:grid}#astra .kw-frozen .kw-route{justify-content:flex-start;margin-left:48px}}
+@media(min-width:901px) and (max-height:940px){
+ #astra .ax-side .ax-cases:has(.ax-case:nth-child(4)) .ax-case{padding-block:clamp(7px,1vh,10px)}
+ #astra .ax-side .ax-cases:has(.ax-case:nth-child(4)) .ax-todo{margin-block:3px}
+}
+@media(min-width:901px) and (max-height:780px){
+ #astra .ax-side .ax-cases:has(.ax-case:nth-child(4)) .ax-case{padding-block:6px}
+ #astra .ax-side .ax-cases:has(.ax-case:nth-child(4)) .ax-small{font-size:12px}
+ #astra .ax-side .ax-cases:has(.ax-case:nth-child(4)) .ax-todo{margin-block:2px}
+}
+@media(max-width:900px){
+}
+#workshop .kd-change{font-size:14px;margin-top:7px;color:#435d7d;font-weight:540}
+#workshop .kd-opinion .w-row{gap:6px;flex-wrap:wrap}
+
+#workshop .ka-answer{margin:0 0 18px;border-radius:16px;border:1px solid #bed2fb;padding:22px 24px;background:linear-gradient(115deg,#eef5ff,#fbfdff);color:#152b52;overflow-wrap:anywhere}
+#workshop .ka-answer.ka-hold{border-color:#e8cc99;background:#fffbf3}
+#workshop .ka-answer h3{font-size:22px;letter-spacing:-.045em;line-height:1.4;margin:6px 0 12px}
+#workshop .ka-caption{color:#2251bd;font-size:13px;font-weight:650}
+#workshop .ka-answer p{font-size:15px;line-height:1.55;margin:7px 0}
+#workshop .ka-answer ol{margin:0 0 12px;padding-left:21px}
+#workshop .ka-answer li{padding:6px 0;line-height:1.5}
+#workshop .ka-answer li::marker{color:#244ec7;font-weight:700}
+#workshop .ka-answer small{font-size:12px;color:#4e658e;margin-left:6px}
+#workshop #w-sync[hidden]{display:none}
+#workshop #w-sync{overflow-wrap:anywhere}
+@media(max-width:680px){#workshop .ka-answer{padding:15px 14px}#workshop .ka-answer h3{font-size:18px}}
+
+#astra .ka-resume{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#eef4ff;padding:13px 16px;margin:0 0 14px;border:1px solid #dbe6fd;color:#243f71;border-radius:13px;font-size:14px;line-height:1.55}
+#astra .ka-resume>div{flex:1 1 270px}
+#astra .ka-resume span{display:block;font-size:13px}
+#astra .ka-resume .wb,#astra .ax-shortcuts .wb{border:1px solid #c8d9fe;border-radius:8px;font:610 13px/1.4 astraPre,pre,sans-serif;cursor:pointer;background:#f0f5ff;padding:8px 12px;color:#204bc5;white-space:nowrap}
+#astra .ka-resume .primary{background:#234ed2;color:#fff}
+#astra .ax-shortcuts:has(.wb){flex-wrap:wrap;justify-content:flex-end}
+#astra .ax-shortcuts .wb:disabled{opacity:.65;cursor:progress}
+#astra .ax-personal-tag.ax-example{color:#485e81;background:#eef2f9}
+@media(max-width:720px){#astra .ax-shortcuts:has(.wb){justify-content:space-between;gap:3px}#astra .ax-shortcuts .wb{padding:6px 7px;font-size:12px}}
+
+#workshop.direct .w-foot .kd-toggle{margin:0;align-items:center;gap:10px;min-width:0}
+#workshop.direct .w-foot .kd-toggle input{margin:0}
+#workshop.direct .w-foot #w-progress:empty{display:none}
+@media(max-width:650px){
+ #workshop.direct .w-foot:has(.kd-toggle){flex-wrap:wrap;gap:6px}
+ #workshop.direct .w-foot .kd-toggle{width:100%;font-size:13px}
+ #workshop.direct .w-foot .kd-toggle small{font-size:12px;line-height:1.35}
+ #workshop.direct .w-foot:has(.kd-toggle) #w-submit{width:100%}
+}
+#workshop .mcp57.kw-card{display:flex;width:100%;margin:20px 0 -10px;gap:16px;align-items:center;color:#143f96;border:1px solid #aac4ed;background:linear-gradient(110deg,#eff6ff,#f6fbff);padding:17px 20px}
+#workshop .mcp57>span{margin-left:auto;font-size:13px;font-weight:650}
+#workshop .mcp57.kw-card:hover{background:#e7f1ff;border-color:#4478d7}
+@media(max-width:580px){#workshop .mcp57>span{display:none}}
+#workshop .wb.mcp57{min-height:90px}
+#workshop .wb.mcp57>svg:first-child{width:32px;height:32px;flex:none}
+#workshop .kw-review57{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:10px 0;padding:12px 16px;border-radius:12px;background:#eff5ff;color:#183665}
+#workshop .kw-review57 b{max-width:100%;overflow-wrap:anywhere}
+#workshop .kw-review57 span{font-size:13px}
+#workshop .kw-review57 button{margin-left:auto}
+#workshop .kw-inventory57{max-height:210px;overflow:auto}
+#workshop .kw-live .kw-pulse{font-size:13px;color:#295da5;font-weight:650}

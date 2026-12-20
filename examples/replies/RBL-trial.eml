@@ -1,0 +1,14 @@
+From: demonstration@example.invalid
+To: operator@example.invalid
+Subject: [TEST] RBL document routing only
+Message-ID: <trial-rbl-02@example.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+회신 대상: RBL 공개 자료 연결 시험
+회사명: NATURAL RESOURCE PARTNERS LP
+차주: NRP Oil and Gas LLC
+계약명: RBL Facility
+기준일: 2016-06-30
+수신 경로를 시험하기 위한 예시예요. 실제 회신이나 서명 증빙으로 사용할 수 없어요.

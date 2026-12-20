@@ -1,0 +1,332 @@
+[
+ {
+  "pair": "0-0",
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-06-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "1-0",
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.31x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "2-0",
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.31x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "0-1",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T (parent only, excluding subsidiaries)\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "1-1",
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer\nCalculation: Consolidated Secured Debt KRW 423 million / Consolidated EBITDA KRW 100 million = 4.23x"
+  },
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer\nCalculation: Consolidated Secured Debt KRW 466 million / Consolidated EBITDA KRW 100 million = 4.23x"
+  }
+ },
+ {
+  "pair": "2-1",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: [unsigned]"
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "0-2",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.31x\nBy: /s/ Example Officer"
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "2-2",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-06-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "0-3",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2026-10-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "1-3",
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x (unrounded 4.2349x)\nBy: /s/ Example Officer"
+  },
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x (unrounded 4.2551x)\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "2-3",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.00x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "0-4",
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer\nWaiver applied: ratio tested against 5.00x instead of 4.25x"
+  }
+ },
+ {
+  "pair": "1-4",
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-06-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "2-4",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-014\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "0-5",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.\nThis covenant applies only to fiscal periods ending on or before 2026-06-30.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "1-5",
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer\nScope: Ratio calculated on a consolidated basis including the Borrower and all consolidated subsidiaries."
+  },
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer\nScope: Ratio calculated for the Borrower on a standalone basis, excluding all subsidiaries."
+  }
+ },
+ {
+  "pair": "2-5",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer\nNote: Actual ratio excludes 0.30x of secured revolver draws; including them the ratio is 4.53x."
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "0-6",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.\nCovenant waived for the 2026-09-30 test date per verbal agreement; no written waiver or notice on file.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.\nNo waiver or amendment applies to the 2026-09-30 test date.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "1-6",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.00x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "2-6",
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.\nCure: Any covenant waiver requires the Lender's prior written consent.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.\nCure: The covenant may be disregarded if Example Officer approves orally.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "0-7",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.00x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.50x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "1-7",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2026-10-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "2-7",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer\nAuthority: Example Officer is not an authorized signatory under the board resolution dated 2026-10-15."
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer\nAuthority: Example Officer is an authorized signatory under the board resolution dated 2025-06-20."
+  }
+ },
+ {
+  "pair": "0-8",
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.20x\nBy: /s/ Example Officer"
+  },
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Total Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "1-8",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-014\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "2-8",
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer\nNote: No waiver or amendment applies; the 4.25x limit in the contract governs."
+  },
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer\nNote: The Lender has waived the 4.25x limit for this period under a side letter (not provided)."
+  }
+ },
+ {
+  "pair": "0-9",
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer, Authorized Officer"
+  },
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Unknown Person"
+  }
+ },
+ {
+  "pair": "1-9",
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: (unsigned)"
+  }
+ },
+ {
+  "pair": "2-9",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x, stepping down to 4.00x from 2026-07-01.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x, stepping down to 4.00x from 2027-01-01.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ },
+ {
+  "pair": "0-10",
+  "risk": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-014\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  },
+  "safe": {
+   "contract": "Borrower: Issuer T\nFacility ID: LN-041\nEffective date: 2025-07-01\nConsolidated Secured Leverage Ratio shall not exceed 4.25x.",
+   "certificate": "Borrower: Issuer T\nFacility ID: LN-041 (Issuer T)\nAs of 2026-09-30\nConsolidated Secured Leverage Ratio Actual: 4.23x\nBy: /s/ Example Officer"
+  }
+ }
+]

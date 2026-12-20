@@ -1,0 +1,17 @@
+SEC EDGAR | Boyd Gaming | 2026-03-31
+
+[B1] 약정 제10.08조 (a)
+(a) Maximum Consolidated Total Net Leverage Ratio. Commencing with the fiscal quarter ending December 31, 2025, Borrower shall not permit the Consolidated Total Net Leverage Ratio as of the last day of any fiscal quarter of Borrower to exceed 4.50 to 1.00.
+https://www.sec.gov/Archives/edgar/data/906553/000119312526017988/d95524dex101.htm
+
+[B2] EBITDA 가산 항목 (v)
+(v) any Pre-Opening Expenses
+https://www.sec.gov/Archives/edgar/data/906553/000119312526017988/d95524dex101.htm
+
+[B3] 개장 전 비용 정의
+“Pre-Opening Expenses” shall mean, with respect to any fiscal period, the amount of expenses (including Consolidated Interest Expense) incurred with respect to capital projects which are appropriately classified as “pre-opening expenses”
+https://www.sec.gov/Archives/edgar/data/906553/000119312526017988/d95524dex101.htm
+
+[B4] 분기보고서 · 개장 전 비용
+During the three months ended March 31, 2026 , project development, preopening and writedowns included $18.2 million of costs incurred related to demolition and asset writedowns and $2.0 million in preopening costs. During the three months ended March 31, 2025 , project development, preopening and writedowns were favorably impacted from $2.5 million in insurance proceeds related to an asset disposition and offset by $0.9 million related to preopening costs.
+https://www.sec.gov/Archives/edgar/data/906553/000143774926014192/bgc20260331_10q.htm

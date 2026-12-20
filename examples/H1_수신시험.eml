@@ -1,0 +1,27 @@
+From: sender@example.invalid
+To: review@example.invalid
+Subject: [TEST ONLY] Public SEC excerpt H1
+Message-ID: <H1-20250331@example.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="demo-kic-20250331"
+
+--demo-kic-20250331
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hain Celestial | 2025-03-31
+
+--demo-kic-20250331
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="public-excerpt-H1.txt"
+MIME-Version: 1.0
+
+SGFpbiBDZWxlc3RpYWwgfCAyMDI1LTAzLTMxDQpBcyBvZiBNYXJjaCAzMSwgMjAyNSwgdGhlIENv
+bXBhbnnigJlzIGNvbnNvbGlkYXRlZCBzZWN1cmVkIGxldmVyYWdlIHJhdGlvLCBjb25zb2xpZGF0
+ZWQgbGV2ZXJhZ2UgcmF0aW8gYW5kIGNvbnNvbGlkYXRlZCBpbnRlcmVzdCBjb3ZlcmFnZSByYXRp
+byB3ZXJlIDQuMjM6MS4wMCwgNC4yMzoxLjAwIGFuZCAzLjIyOjEuMDAsIHJlc3BlY3RpdmVseSwg
+YW5kIHRoZSBDb21wYW55IHdhcyBpbiBjb21wbGlhbmNlIHdpdGggYWxsIGFzc29jaWF0ZWQgY292
+ZW5hbnRzLg0K
+
+--demo-kic-20250331--

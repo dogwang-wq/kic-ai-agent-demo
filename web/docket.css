@@ -1,0 +1,113 @@
+/* GPT-6 Codex · 계약별 후속 업무 */
+#workshop .keep58{display:flex;align-items:flex-start;gap:10px;line-height:1.55;margin:16px 0 4px;padding:14px 16px;border:1px solid #d8e3f3;border-radius:12px;background:#f5f9ff;color:#173856;font-size:14px}
+#workshop .keep58 input[type=checkbox]{accent-color:#2158df;width:17px;min-width:17px;height:17px;padding:0;margin:2px 0}
+#workshop .keep58 small{display:block;color:#526680;margin-top:3px;font-size:13px;word-break:keep-all;overflow-wrap:anywhere}
+#astra #evidence-card.expanded .sheet53 #foot53 button.to58{background:#eaf2ff;color:#1749b8;border-radius:9px;padding:11px 15px;font-weight:680}
+#astra #evidence-card.expanded .sheet53 #foot53 button.to58:hover{background:#d5e7ff}
+#astra .case58{display:flex;align-items:center;gap:18px;justify-content:space-between;margin:13px 0;padding:15px 20px;border:1px solid #c9daf5;border-left:4px solid #386af0;border-radius:14px;background:linear-gradient(105deg,#f2f7ff,#fbfdff);font-size:15px;color:#19385f}
+#astra .case58>div{display:grid;gap:5px;min-width:0}
+#astra .case58 span,#astra .case58 small{color:#40597b;font-size:14px;overflow-wrap:anywhere}
+#astra .case58 button{font:650 14px/1.45 astraPre,sans-serif;border:0;background:#1c51dc;color:white;padding:12px 15px;border-radius:10px;cursor:pointer;white-space:nowrap}
+#astra .case58 button:hover{background:#153fb4}
+#workshop.folio58{width:min(1140px,calc(100% - 42px))}
+#workshop .follow-body{padding:20px clamp(18px,3vw,36px) 28px;background:#fff;letter-spacing:-.022em;color:#112948}
+#workshop .follow-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 15px}
+#workshop .follow-tabs .wb{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#workshop .follow-tabs .wb[aria-pressed=true]{background:#1949be;color:#fff;border-color:#1949be}
+#workshop .follow-head{display:flex;align-items:center;justify-content:space-between;gap:18px;background:radial-gradient(110% 240% at 91% 120%,#174f88 2%,#0e284c 60%,#101f3b);padding:23px 28px;border-radius:17px;margin-bottom:22px;color:#fff}
+#workshop .follow-head>div{min-width:0}
+#workshop .follow-head :is(small,span){color:#bdd3f1;font-size:14px}
+#workshop .follow-head h3{font-size:23px;color:white;margin:7px 0 5px;font-weight:680;letter-spacing:-.04em}
+#workshop .follow-head p{color:#dceaff;font-size:15px;margin:3px 0}
+#workshop .follow-head>div:last-child{display:grid;gap:3px;text-align:right;min-width:90px;padding-left:25px;border-left:1px solid #ffffff33}
+#workshop .follow-head strong{font-size:34px;color:#8cf0e0;font-variant-numeric:tabular-nums}
+#workshop .follow-grid{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(22px,3vw,40px)}
+#workshop .follow-grid>div{min-width:0}
+#workshop .follow-grid>div+div{border-left:1px solid #dee7f2;padding-left:clamp(22px,3vw,38px)}
+#workshop .follow-grid h3{margin:0 0 10px;font-size:18px}
+#workshop .follow-grid :is(p,li,input,textarea,select,small,b,span,pre,summary),#workshop .waiting58{line-height:1.58;overflow-wrap:anywhere;word-break:keep-all}
+#workshop .follow-grid :is(p,li,textarea,select,input,summary),#workshop .waiting58 p{font-size:14px}
+#workshop .follow-grid small,#workshop .follow-grid .follow-note{font-size:13px;color:#526885}
+#workshop .follow-links,#workshop .follow-pills{display:flex;gap:4px 8px;flex-wrap:wrap}
+#workshop .follow-grid .wb.link{padding:3px 2px;min-height:30px}
+#workshop .follow-grid :is(select,textarea,input:not([type=checkbox],[type=file])),#workshop .waiting58 select{border:1px solid #c7d7ef;border-radius:9px;width:100%;min-width:0;padding:9px 11px;margin:4px 0 10px;color:#1c385e;background:#fafcff;font-family:inherit}
+#workshop .follow-grid textarea{resize:vertical;min-height:66px;margin:0 0 10px}
+#workshop .follow-grid .wb{height:auto;font-size:14px}
+#workshop .follow-grid .follow-label{display:block;color:#203962;font-size:15px;font-weight:650;margin:12px 0 8px}
+#workshop .follow-grid .follow-deadline{display:flex;align-items:center;gap:12px;margin:16px 0;color:#183455;font-weight:670;font-size:14px}
+#workshop .follow-deadline input[type=date]{margin:0;max-width:164px}
+#workshop .follow-deadline b,#workshop p.follow-alert{color:#9f480c}
+#workshop .follow-caption{display:flex;gap:7px;align-items:center;justify-content:space-between}
+#workshop .follow-caption>span{flex:none;font-size:13px;font-weight:620;color:#335caa}
+#workshop .follow-tasks{padding:0;margin:0;list-style:none}
+#workshop .follow-tasks li{padding:11px 3px;border-bottom:1px solid #e5ebf4;display:grid;grid-template-columns:18px 1fr;gap:10px}
+#workshop .follow-tasks li>i{margin-top:2px;width:17px;height:17px;border:1.6px solid #b4c8e2;border-radius:50%;font:700 12px/15px system-ui;text-align:center}
+#workshop .follow-tasks li.resolved>i{background:#087c74;border-color:#087c74;color:white}
+#workshop .resolved .follow-caption>span,#workshop .matched .follow-caption>span{color:#077266}
+#workshop .follow-upload{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;position:relative;cursor:pointer;margin:13px 0;background:#f3f7ff;border:1.5px dashed #99b4df;border-radius:12px;padding:18px;color:#194dc8;font-size:15px}
+#workshop .follow-upload:focus-within,#workshop .follow-upload:hover{outline:2px solid #4374ed}
+#workshop .follow-upload span{font-size:13px;color:#536983}
+#workshop .follow-upload input[type=file]{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#workshop :is(.follow-doc,.follow-preview,.waiting58){margin:14px 0;border:1px solid #d2dfef;padding:16px 18px;border-radius:14px;background:#fbfdff;min-width:0}
+#workshop .follow-doc.matched{background:#f3fbfa;border-color:#b1ded6}
+#workshop .follow-doc:is(.withdrawn,.hold,.interrupted,.conflict){background:#fff9ef;border-color:#f4dbb7}
+#workshop .follow-grid details{padding:9px 0;border-top:1px solid #dae4f133;color:#304d74}
+#workshop .follow-grid summary{cursor:pointer;font-weight:640;color:#2452a1}
+#workshop .follow-grid .follow-said{padding:10px 0 0}
+#workshop .follow-said p{margin:2px 0}
+#workshop .follow-grid .follow-struck{text-decoration:line-through}
+#workshop .follow-raw>div,#workshop .follow-audit[open]{max-height:330px;overflow:auto;scrollbar-width:thin}
+#workshop .follow-line{display:grid;grid-template-columns:48px 1fr;gap:6px;font-size:14px;line-height:1.56;padding:6px}
+#workshop .follow-line.hot{background:#ffedc2;color:#1c3554;border-radius:6px}
+#workshop .follow-grid pre{white-space:pre-wrap;font:14px/1.65 inherit}
+#workshop .follow-store{border-top:1px solid #dbe4f0;display:flex;flex-wrap:wrap;gap:10px;margin-top:21px;justify-content:space-between;align-items:center;color:#324b6b;font-size:14px;padding:14px 0}
+#workshop .follow-store>.keep58{flex:1 1 320px;margin:0}
+#workshop .follow-progress{display:flex;align-items:center;gap:11px;padding:12px 0;font-size:14px;color:#1a54be}
+#workshop .follow-progress i{width:22px;height:22px;border:3px solid #c6d9f4;border-top-color:#2559ce;border-radius:50%;animation:rotate58 1.15s linear infinite}
+@keyframes rotate58{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#workshop .follow-progress i{animation:none}}
+@media(max-width:810px){
+ #workshop.folio58{width:100%;margin:0;max-width:100vw}
+ #workshop .follow-grid{grid-template-columns:minmax(0,1fr)}
+ #workshop .follow-grid>div+div{padding:22px 0 0;border-top:1px solid #dee7f2;border-left:none}
+ #workshop .follow-head{padding:17px 14px}
+ #workshop .follow-head h3{font-size:19px}
+ #workshop .follow-head>div:last-child{min-width:68px;padding-left:12px}
+ #astra .case58{flex-wrap:wrap;gap:10px}
+ #astra #evidence-card.expanded .sheet53 #foot53 .end53{flex-wrap:wrap}
+}
+#astra .loan-bars58{display:grid;grid-auto-rows:max-content;align-content:start;gap:7px;width:100%;max-height:284px;overflow:auto;scrollbar-width:thin;align-self:center;padding-right:8px}
+#astra .loan-bars58>div{display:flex;justify-content:space-between;color:#b7d3f4;font-size:14px;padding:0 4px 5px}
+#astra .loan-bars58 .ax-btn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;justify-content:stretch;letter-spacing:-.015em;width:100%;color:white;font-size:15px;text-align:left;white-space:normal;background:#ffffff0b;border:1px solid #ffffff22;border-radius:11px;padding:11px 16px}
+#astra .loan-bars58 .ax-btn:hover{background:#ffffff21;border-color:#92baff}
+#astra .loan-bars58 .ax-btn span{font-weight:600;overflow-wrap:anywhere}
+#astra .loan-bars58 .ax-btn strong{color:#92f1ea;font-size:15px;font-variant-numeric:tabular-nums}
+#astra .loan-bars58 .ax-btn small{color:#c1d5ee;font-size:13px;grid-column:1/-1}
+#astra .loan-bars58 progress{grid-column:1/-1;width:100%;height:4px;border-radius:5px;appearance:none;border:0;background:#ffffff22}
+.loan-bars58 progress::-webkit-progress-bar{background:#ffffff22;border-radius:5px}
+.loan-bars58 progress::-webkit-progress-value{background:linear-gradient(90deg,#5799ff,#81f2e4);border-radius:5px}
+.loan-bars58 progress[value="100"]::-webkit-progress-value{background:#ffbc8f}
+#workshop .case58{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f0f6ff;border-bottom:1px solid #ccdaef;padding:12px 26px;font-size:14px}
+#workshop .case58>div{display:grid;gap:3px}
+#workshop .follow-doc .wb.soft+button{margin-left:10px}
+@media(max-width:620px){#astra .loan-bars58 .ax-btn{grid-template-columns:1fr;gap:5px}#workshop .case58{flex-wrap:wrap}}
+
+#astra .case58 .overdue58{display:flex;flex-wrap:wrap;gap:6px}
+#astra .case58 .overdue58 button{background:#fff2df;color:#884100;padding:4px 9px;border-radius:6px;border:1px solid #fed6a2;font-size:13px;white-space:normal;text-align:left}
+#astra .case58 .overdue58 button:hover{background:#ffe7c3;text-decoration:underline}
+
+.sheet53 .spread53 .right53 .excerpt53{white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+
+/* Keep the short source panel in view while reviewing the letter. Longer
+   material and expanded passages scroll normally, with no nested scrollbars. */
+@media(min-width:811px) and (min-height:680px){
+ #workshop .follow-grid>div:first-child:not(:has(.follow-doc,.follow-preview,details[open])){align-self:start;position:sticky;top:calc(var(--follow-head-height,88px) + 15px)}
+ #workshop .follow-head{padding:18px 24px;margin-bottom:20px}
+}
+#workshop .follow-tasks li:not(.resolved)>i{background:#eaf2ff;color:#2350b3;border:0;line-height:17px;font-style:normal;font-size:11px}
+#workshop .follow-grid #draft58{line-height:1.5;letter-spacing:0;word-break:normal}
+
+#workshop .keep58.tab-only70{color:#203f70;display:block;background:#f1f6ff;font-size:14px;word-break:keep-all}
+#workshop .follow-store>.tab-only70{min-width:0}
+@media(max-width:620px){#astra .loan-bars58[data-short70=true]{max-height:none}}
+

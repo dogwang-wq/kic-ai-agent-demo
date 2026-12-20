@@ -1,0 +1,136 @@
+<!doctype html><!-- GPT-6 Codex · AI 심의관 -->
+<html lang="ko"><head><meta name="kic-judge" content="live">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'self' blob:; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>AI 심의관 · 공동투자 약정 검토</title><link rel="icon" href="mark.svg">
+<style>
+body:not([data-ready])>:not(#start):not(#access):not(script){display:none!important}
+#start{margin:12vh auto;padding:28px;max-width:520px;color:#162c57;line-height:1.65;font-family:system-ui,sans-serif}
+body[data-ready] #start{display:none}
+body:not([data-ready]){margin:0}
+#start[hidden]{display:none!important}
+#start a{color:#1d46cf;font-weight:bold}
+</style>
+<script>
+window.initFailed=false;
+window.addEventListener('error',evt=>{
+ if(!document.body?.dataset.ready && (evt instanceof ErrorEvent||evt.target.matches?.('link[rel=stylesheet],script[src]')))window.initFailed=true;
+},true);
+</script>
+<link rel="stylesheet" href="cases.css"><link rel="stylesheet" href="astra.css"><link rel="stylesheet" href="office.css"><link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="entry.css"><link rel="stylesheet" href="workflow.css"><link rel="stylesheet" href="review-stage.css"><link rel="stylesheet" href="collab.css"><link rel="stylesheet" href="docket.css"><link rel="stylesheet" href="practice.css"><link rel="stylesheet" href="covenant-view.css">
+</head><body>
+<div id="access" hidden></div>
+<div id="start"><div class="boot-title"><svg aria-hidden="true" viewBox="0 0 36 36" width="30"><path fill="#2c58eb" d="m0 31 15-26h6L6 31Zm11 0L23 10l3 6-9 15Zm12 0 6-11 6 11Z"/></svg><strong>AI 심의관</strong><b id="boot-percent">0%</b></div><p role="status" id="start-text">직원 접속 상태를 확인합니다.</p><progress id="boot-progress" aria-label="검토함 준비" value="0" max="100"></progress><a href="./" hidden>다시 열기</a><noscript>검토하려면 브라우저에서 자바스크립트를 허용해 주세요.</noscript></div>
+<template id="inbox-contents">
+<div id="astra" data-case="0"></div>
+<dialog id="workshop" aria-labelledby="wh-title"></dialog>
+<div id="pulse" role="status" aria-live="polite" hidden></div>
+
+<!-- GPT-6 Codex -->
+<div id="desk" hidden>
+<header class="topbar"><div class="rail">
+<button class="brand row" onclick="home()"><svg viewBox="0 0 40 34" fill="none"><path d="M2 28L16 5H23L9 28ZM13 28L26 6L30 12L20 28ZM23 28L32 15L39 28Z" fill="currentColor"/></svg>AI 심의관</button>
+<button class="current" onclick="home()">업무실</button><button onclick="logBook()">작업 기록</button><button onclick="library()">자료실</button>
+<button class="rightUser row" onclick="scopeNote()"><i data-i="user"></i>운용역<i data-i="help"></i></button></div>
+</header>
+<div id="inbox" class="frame">
+<div class="queueGrid"><div class="queue"><div class="headingRow"><h1>약정 검토함 <em id="qty">3</em></h1>
+<div class="controls"><label class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="M15 15L21 21"/></svg><input id="findCase" type="search" placeholder="회사명 또는 쟁점" aria-label="회사명 또는 쟁점 검색"></label>
+<select id="kind" aria-label="검토 상태"><option value="all">전체 업무</option><option value="pending">자료 보완</option><option value="read">조항 검토</option><option value="reply">회신 검토</option><option value="changed">수정·보완 요청</option></select></div></div>
+<div class="ledger"><div class="columns"><span>회사 · 기준일</span><span>검토할 내용</span><span>다음 할 일</span><span>검토 상태</span><span></span></div><div id="rows"></div></div>
+</div><aside id="quick"></aside></div>
+<section id="focusCase" aria-live="polite"></section>
+</div>
+<div id="other" class="frame" hidden></div>
+</div>
+<div class="shell" id="app" hidden><button id="shade" onclick="closeSide()" aria-label="닫기"></button>
+<header class="global"><button class="brand row" onclick="info()"><svg viewBox="0 0 40 34" fill="none"><path d="M2 28L16 5H23L9 28ZM13 28L26 6L30 12L20 28ZM23 28L32 15L39 28Z" fill="currentColor"/></svg>AI 심의관</button>
+<nav><button class="returnDesk" onclick="home()">‹ 업무실</button><button class="nav active" onclick="resetView()">약정 검토</button><button onclick="historyView()">심의 기록</button><button onclick="sources()">자료실</button></nav>
+<div class="row util"><button class="follow" onclick="reply(0)">회신 대조</button><button class="tool row" id="play" onclick="replay()"></button><button class="row" onclick="rights()"><i data-i="user"></i><span>운용역</span></button></div></header>
+<div class="workspace">
+<main id="main">
+<div class="subject"><div class="pair"><div class="meta">Hain Celestial　 /　 2025. 03. 31　 /　 담보부 레버리지</div><span id="kicker"></span></div>
+<h1>회사는 약정을 지켰다고 보고했습니다</h1>
+<p>서명된 준수확인서와 산출표가 없어 공시 비율을 다시 계산하지 못했습니다.</p>
+<button class="mobile" onclick="work()">자료 요청서 검토　↗</button></div>
+<div class="visual">
+<div class="chartswitch pair"><div class="row"><button id="trend" onclick="mode(0)">분기별 한도 비교</button><button id="scenario" onclick="mode(1)">가정 바꿔 보기</button></div><button class="help row" onclick="guide()" aria-label="도표 읽는 법"><i data-i="help"></i></button></div>
+<section id="historic">
+<div class="panorama">
+<div class="reading"><div id="when">3월 말 한도까지</div><strong id="margin">0.02<small>배</small></strong>
+<div class="change" id="change">직전 분기보다 0.92배 감소</div>
+<div class="legend"><button onclick="openPoint(true,this)" id="ref2">약정 한도 <b>4.25배</b></button><button onclick="openPoint(false,this)" id="ref0">공시 비율 <b>4.23배</b></button></div>
+</div>
+<div id="graphwrap"><svg id="historyChart" role="img" aria-label="분기별 공시값과 한도의 간격"></svg><div id="points"></div></div></div>
+<div class="driver" id="driver"></div>
+</section>
+<section id="chart" hidden>
+<div class="pair plotHead"><div>3월 말 기준 · 담보부 순부채 고정</div><button class="row" onclick="formula()">계산식 <i data-i="help"></i></button></div>
+<div class="marks">
+<button onclick="evidence(0,true,this)" class="ref"><small>공시값</small><strong>4.23<span>배</span></strong></button>
+<button onclick="evidence(2,true,this)" class="ref"><small>약정 한도</small><strong>4.25<span>배</span></strong></button>
+<button id="result" onclick="formula()" class="ref"><small id="delta"></small><strong id="ratio"></strong></button></div>
+<svg id="axis" width="100%" height="66" role="img" aria-label="4.22배에서 4.28배까지 확대한 구간"></svg>
+<div class="pair choices"><label for="cut">약정 EBITDA 감소율</label><div class="row"><button id="base" onclick="setCut(0)">0%</button><button id="edge" onclick="setCut(threshold)">한도 도달 <b>약 0.47%</b></button><button id="one" onclick="setCut(1)">1%</button></div></div>
+<div class="rangeLine"><input id="cut" type="range" min="0" max="1.15" step=".01" value="1"><output id="pct" for="cut">1%</output></div><div id="verdict"></div>
+</section>
+</div>
+<div class="pair sectionTitle"><div class="row"><h2>심의관 논의</h2><button class="record row" onclick="historyView()"><i data-i="time"></i>저장 기록</button></div><button class="review row" onclick="compare()">근거 비교 <i data-i="swap"></i></button></div>
+<div class="thread">
+<article class="entry" id="down"><button class="who" onclick="raw(2)"><i data-i="trend"></i>하방 분석</button>
+<h3>EBITDA가 1% 줄면 한도를 넘습니다.</h3>
+<p>담보부 순부채가 같을 때 비율은 4.23배에서 <button class="risk" onclick="mode(1);setCut(1)">약 4.27배</button>로 올라갑니다.</p>
+<button class="link" onclick="mode(1);setCut(1)">1% 감소 검산 <i data-i="trend"></i></button></article>
+<article class="entry" id="counter"><button class="who" onclick="raw(3)"><i data-i="reply"></i>차주 관점 검토</button>
+<h3>실제로 1%를 빼야 할 근거가 있나요?</h3>
+<p>약정상 구조조정비를 다시 더할 수 있어요. 실제 가산 내역이 있어야 확인할 수 있습니다.</p>
+<button class="link" onclick="evidence(1,true,this)">가산 조항 확인 <i data-i="book"></i></button><button class="effect" onclick="trace(1)">요청서에 추가한 이유 ↗</button></article>
+</div>
+</main>
+<div class="right" id="rightPanel">
+<div class="work"><button class="mobile" onclick="closeSide()">닫기</button>
+<div class="pair worktitle"><h2>자료 요청서</h2><span id="stage">AI 초안 · 미발송</span></div>
+<div class="sheet">
+<div class="paperline">HAIN CELESTIAL　 /　 MAR 2025</div>
+<h3>담보부 레버리지 비율<br>산출 근거 요청</h3>
+<div class="revision" hidden></div><div class="part">수치 대조</div>
+<button onclick="trace(0)">서명된 준수확인서와 산출표<i data-i="next"></i></button>
+<div class="part added">차주 관점 검토 후 추가</div>
+<button onclick="trace(1)">프로젝트별 가산액과 중복 여부<i data-i="next"></i></button>
+<button onclick="trace(2)">가산 전 EBITDA의 20% 상한 계산<i data-i="next"></i></button>
+<div class="later"><b>회신이 오면</b>산출표로 비율을 다시 계산하고 공시값과 다른 항목을 확인합니다.</div>
+</div>
+<div class="action" id="action"><div><div id="actlabel"></div><b id="ask"></b></div><button class="primary row" onclick="draft()">영문 초안 검토<i data-i="next"></i></button></div>
+<button class="memo row" onclick="memo()"><i data-i="draft"></i>내부 검토 메모 보기</button>
+<button class="memo row" onclick="evidence(0,true)"><i data-i="book"></i>근거 원문 보기</button>
+</div>
+<header class="pair"><button class="back" onclick="work()">‹　자료 요청서</button><h2>근거 원문</h2><button class="row desk" hidden onclick="sources()">SEC 자료 6건 <i data-i="files"></i></button><button class="mobile" aria-label="닫기" onclick="closeSide()"><i data-i="close"></i></button></header>
+<div class="stack">
+<div class="pair"><span class="dim" id="location"></span><button title="발췌 확대" onclick="expandDoc()"><i data-i="expand"></i></button></div>
+<div id="paper"></div><div id="note" class="note"></div>
+<div id="index"><button onclick="choose(3,false);evidence(0)" id="tab0"><i data-i="files"></i>3월 분기보고서<b>4.23배</b></button>
+<button onclick="evidence(2)" id="tab2"><i data-i="files"></i>2차 개정 · 비율 한도<b>4.25배</b></button>
+<button onclick="evidence(1)" id="tab1"><i data-i="files"></i>1차 개정 · 가산 한도<b>20%</b></button></div>
+<button class="finding" onclick="raw(1)"><b>수치 대조</b><span>서명된 준수확인서와 산출표가 없어 공시값을 다시 계산하지 못했습니다.</span></button>
+</div></div></div></div>
+<svg id="bridge" aria-hidden="true"><path id="wire"/></svg>
+<!-- GPT-6 Codex -->
+<dialog id="vault" aria-labelledby="vaultTitle">
+<div class="vaultHead"><h2 id="vaultTitle">자료실</h2><span>SEC 공시 · 신용약정</span><button id="vaultClose" onclick="closeVault()" aria-label="자료실 닫기"><i data-i="close"></i></button></div>
+<div class="vaultBody">
+<section class="catalog">
+<div class="tools"><label class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="M15 15L21 21"/></svg><input id="query" type="search" placeholder="회사 · 문서 · 숫자 · 조항 검색" aria-label="자료 검색"></label>
+<select id="company" aria-label="회사 선택"><option value="-1">전체 회사</option></select><select id="category" aria-label="문서 종류"><option value="">전체 종류</option><option>공시</option><option>약정</option></select></div>
+<div class="shelf"><span id="hits" aria-live="polite"></span><button onclick="clearDocs()">필터 초기화</button></div>
+<div id="documents"></div></section>
+<section id="excerpt"></section>
+</div>
+</dialog>
+<dialog id="dialog" aria-labelledby="heading"><header><h2 id="heading"></h2><button onclick="dialog.close()" aria-label="닫기"><i data-i="close"></i></button></header><div class="detail" id="detail"></div></dialog>
+
+</template>
+<script src="entry.js"></script>
+<script src="access.js"></script>
+</body></html>

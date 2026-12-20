@@ -1,0 +1,62 @@
+[
+  {
+    "id": "CE",
+    "name": "Consolidated Edison",
+    "day": "2026-03-11",
+    "accession": "0001193125-26-102202",
+    "url": "https://www.sec.gov/Archives/edgar/data/1047862/000119312526102202/d820960dex10.htm",
+    "sha": "0e718abd0b2b1d853bd58ffbcec8767048d105c7f459fc50c21bfab15aca74ec",
+    "textHash": "84a9521a720c9b2faa77be3b4000b6fd4eccf2d868b8b3299310443f2984fef7",
+    "retrieved": "2026-12-17 16:47:06 KST"
+  },
+  {
+    "id": "PPL",
+    "name": "PPL Electric Utilities",
+    "day": "2011-01-06",
+    "accession": "0000922224-11-000002",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000317187/000092222411000002/form8k-exhibit10_1.htm",
+    "sha": "f4903339e86d6bf2f3f7bc6624fd536c5c06f6344bfd7dcb9980c036009fe162",
+    "textHash": "8f8cfeb187c3bdbaa023791daeed8ea0abc0bb036f4c58155a3b725ef4f414ad",
+    "retrieved": "2026-12-17 16:47:07 KST"
+  },
+  {
+    "id": "CMS",
+    "name": "Consumers Energy",
+    "day": "2018-11-20",
+    "accession": "0001104659-18-069310",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000811156/000110465918069310/a18-40465_1ex10d1.htm",
+    "sha": "4fa826cc582efd702d63b101a2abd3c562b153b19ad9c7734c29e096322aec6f",
+    "textHash": "0c273644ea63a2dc422d657f8dae09245deea0c49b6dc72a7a781d30b5158f3f",
+    "retrieved": "2026-12-17 16:47:08 KST"
+  },
+  {
+    "id": "CW",
+    "name": "Clearway Energy Operating",
+    "day": "2021-12-01",
+    "accession": "0001104659-21-145441",
+    "url": "https://www.sec.gov/Archives/edgar/data/1567683/000110465921145441/tm2134349d1_ex10-2.htm",
+    "sha": "7073751de6b5dd8fb3f52f66c0279b03bbdbd6c66455772ae1bc4e54df2725ac",
+    "textHash": "7dd228c61f6888f1e5210d574939f6cada457cb1069b20ab77f0ddcc13509be3",
+    "retrieved": "2026-12-17 16:47:09 KST"
+  },
+  {
+    "id": "PE",
+    "name": "Pattern Energy Group",
+    "day": "2014-12-18",
+    "accession": "0001193125-14-447005",
+    "url": "https://www.sec.gov/Archives/edgar/data/1561660/000119312514447005/d839562dex101.htm",
+    "sha": "3b1d09e32d5b587b294694b767b8ab00751b5e11768f875a8aeacff23689c446",
+    "textHash": "0ef8451253e6bfdef72c0b1abfef8839ba09d3cb4b96677d91c71c617b54c460",
+    "retrieved": "2026-12-17 16:47:11 KST"
+  },
+  {
+    "id": "WBI",
+    "name": "WaterBridge Infrastructure",
+    "day": "2025-09-29",
+    "accession": "0001193125-25-221810",
+    "url": "https://www.sec.gov/Archives/edgar/data/2064947/000119312525221810/wbi-ex10_1.htm",
+    "sha": "3b611f66c9edfa4df0a859d5f4afec7ce559ffd13d57e1f3070de3ec5b97b640",
+    "textHash": "c37620ed0cede7b427decc6d3a67ecfbebb8ed9d03aaca5bc90f24a5e201fde2",
+    "retrieved": "2026-12-17 16:47:12 KST"
+  }
+]
